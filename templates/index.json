@@ -527,8 +527,8 @@
               "bluekites-multifold-tissue-dispenser-white-with-grey-nozzle-abs-material"
             ],
             "timer_label": "Ends in",
-            "timer_mode": "daily",
-            "end_time": "",
+            "timer_mode": "fixed",
+            "end_time": " 2026-12-61T23:59:59+05:30",
             "hide_block_when_ended": false,
             "autoplay": true,
             "autoplay_speed": 4,
@@ -713,6 +713,7 @@
               "bluekites-diaper-pants",
               "naulakha-curomed-anti-decubitus-bubble-air-mattress-and-pump-roll-over-image-to-zoom-in-anti-decubitus-air-pump-and-bubble-mattress-for-prevention-of-bed-sores-massage"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}
@@ -768,6 +769,7 @@
               "bluekites-antiseptic-solution-1l-pack-of-2",
               "schulke-mikrozid-25-surface-disinfectant"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}
@@ -823,6 +825,7 @@
               "bluekites-ayurvedic-squitto-cream-mosquito-repellent-cream-pack-of-5-30gm",
               "bluekites-glycovit-multivitamin-multimineral-syrup-200ml-pack-of-3"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}
@@ -874,6 +877,7 @@
               "bluekites-phizglow-cream-20gm-pack-of-3",
               "bluekites-karanj-oil-pack-of-3"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}
@@ -924,6 +928,7 @@
               "bluekites-instant-coffee-premix-25-sachets",
               "bluekites-gulkand-200gm-200-gm-pack-of-3"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}
@@ -973,6 +978,7 @@
               "bluekites-pump-dispenser",
               "bluekites-sprayer-bottle-1-5-litre"
             ],
+            "desktop_visible": 6,
             "desktop_width_percent": 100
           },
           "blocks": {}

@@ -527,7 +527,7 @@
               "bluekites-multifold-tissue-dispenser-white-with-grey-nozzle-abs-material"
             ],
             "timer_label": "Ends in",
-            "timer_mode": "fixed",
+            "timer_mode": "daily",
             "end_time": " 2026-12-61T23:59:59+05:30",
             "hide_block_when_ended": false,
             "autoplay": true,

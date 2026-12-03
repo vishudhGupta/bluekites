@@ -281,7 +281,8 @@
   @media (max-width: 600px) {
     .ai-deals-{{ ai_gen_id }} { width: 100%; --card-w: 150px; --gap: 10px; border-radius: 16px; }
     .ai-deals-{{ ai_gen_id }} .ai-deals__header { margin: 10px 10px 0; padding: 10px 12px; }
-    .ai-deals-{{ ai_gen_id }} .ai-deals__controls { display: none; }
+    .ai-deals-{{ ai_gen_id }} .ai-deals__controls { gap: 6px; }
+    .ai-deals-{{ ai_gen_id }} .ai-deals__arrow { width: 30px; height: 30px; }
     .ai-deals-{{ ai_gen_id }} .ai-deals__timer-wrap { gap: 5px; font-size: 11px; }
     .ai-deals-{{ ai_gen_id }} .ai-deals__unit { min-width: 30px; padding: 4px; font-size: 12px; }
     .ai-deals-{{ ai_gen_id }} .ai-deals__products { padding: 14px 12px 16px; }
@@ -310,6 +311,7 @@
   class="ai-deals-{{ ai_gen_id }}"
   data-mode="{{ block.settings.timer_mode | default: 'daily' }}"
   data-end="{{ block.settings.end_time | escape }}"
+  data-daily-hour="{{ block.settings.daily_end_hour | default: 0 }}"
   data-has-products="{% if block.settings.products != blank %}true{% else %}false{% endif %}"
   data-hide-block="{{ block.settings.hide_block_when_ended }}"
   data-autoplay="{{ block.settings.autoplay }}"
@@ -397,7 +399,8 @@
         this.hours = this.querySelector('[data-hours]');
         this.minutes = this.querySelector('[data-minutes]');
         this.seconds = this.querySelector('[data-seconds]');
-        this.endTime = Date.parse(this.dataset.end);
+        this.timerWrap = this.querySelector('[data-timer-wrap]');
+        this.endTime = this.getEndTime();
         this.updateTimer();
         this.timerInterval = window.setInterval(() => this.updateTimer(), 1000);
 
@@ -487,8 +490,32 @@
         this.autoplayTimer = null;
       }
 
+      getEndTime() {
+        if (this.dataset.mode === 'fixed') return Date.parse((this.dataset.end || '').trim());
+        const hour = Math.min(23, Math.max(0, parseInt(this.dataset.dailyHour, 10) || 0));
+        const ist = 330 * 60000;
+        const nowIst = new Date(Date.now() + ist);
+        let end = Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), hour) - ist;
+        if (end <= Date.now()) end += 86400000;
+        return end;
+      }
+
       updateTimer() {
-        let remaining = Number.isFinite(this.endTime) ? Math.max(0, Math.floor((this.endTime - Date.now()) / 1000)) : 0;
+        if (!Number.isFinite(this.endTime)) {
+          if (this.timerWrap) this.timerWrap.hidden = true;
+          return;
+        }
+        let remaining = Math.floor((this.endTime - Date.now()) / 1000);
+        if (remaining <= 0 && this.dataset.mode !== 'fixed') {
+          this.endTime = this.getEndTime();
+          remaining = Math.floor((this.endTime - Date.now()) / 1000);
+        }
+        if (remaining <= 0 && this.dataset.hideBlock === 'true') {
+          this.style.display = 'none';
+          return;
+        }
+        remaining = Math.max(0, remaining);
+        if (this.timerWrap) this.timerWrap.hidden = false;
         const hours = Math.floor(remaining / 3600);
         remaining %= 3600;
         const minutes = Math.floor(remaining / 60);
@@ -512,13 +539,14 @@
     { "type": "product_list", "id": "products", "label": "Products", "limit": 50 },
 
     { "type": "header", "content": "Timer" },
+    { "type": "range", "id": "daily_end_hour", "label": "Daily deals end at (hour, IST)", "min": 0, "max": 23, "step": 1, "default": 0, "info": "Daily mode only. 24-hour clock: 0 = midnight, 14 = 2 PM, 21 = 9 PM. Timer restarts every day." },
     { "type": "text", "id": "timer_label", "label": "Timer label", "default": "Ends in" },
     {
       "type": "select",
       "id": "timer_mode",
       "label": "Timer mode",
       "options": [
-        { "value": "daily", "label": "Reset every day (ends at midnight)" },
+        { "value": "daily", "label": "Reset every day (at the daily end hour)" },
         { "value": "fixed", "label": "Fixed end date" }
       ],
       "default": "daily"

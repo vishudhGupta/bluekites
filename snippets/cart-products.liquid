@@ -547,23 +547,46 @@
     text-decoration: none;
   }
 
-  /* Force all cart text to black */
-  .cart-items__wrapper > p,
-  .cart-items__wrapper > p a,
-  .cart-items .cart-items__details *,
-  .cart-items .cart-items__details .compare-at-price,
-  .cart-items .cart-items__price,
-  .cart-items .cart-items__price *,
-  .cart-items .quantity-selector,
-  .cart-items .quantity-selector input,
-  .cart-items .quantity-selector button,
-  .cart-items .cart-item__error,
-  .cart-items .cart-item__error-text,
+  /* Force all cart text to black.
+     !important is needed because the theme's colour scheme (link + button colours)
+     was overriding these elements and making them white. */
+  .cart-items__wrapper,
+  .cart-items__wrapper p,
+  .cart-items__wrapper p a,
+  .cart-items__wrapper .cart-items__title,
+  .cart-items__wrapper .cart-items__details,
+  .cart-items__wrapper .cart-items__details *,
+  .cart-items__wrapper .compare-at-price,
+  .cart-items__wrapper .cart-items__price,
+  .cart-items__wrapper .cart-items__price *,
+  .cart-items__wrapper .quantity-selector,
+  .cart-items__wrapper .quantity-selector *,
+  .cart-items__wrapper .cart-items__remove,
+  .cart-items__wrapper .cart-items__remove *,
+  .cart-items__wrapper .cart-item__error,
+  .cart-items__wrapper .cart-item__error *,
+  .cart-items__wrapper .cart-items__empty-button,
+  .cart-items__wrapper .cart-items__empty-button *,
   .cart__subtotal-container,
   .cart__subtotal-container *,
   .cart__total-container,
-  .cart__total-container * {
-    color: #000;
+  .cart__total-container *,
+  .cart__checkout-button,
+  .cart__checkout-button *,
+  .cart-drawer [class*='close-button'],
+  .cart-drawer [class*='close-button'] * {
+    color: #000 !important;
+  }
+
+  .cart-items__wrapper .compare-at-price {
+    opacity: 1 !important;
+  }
+
+  /* Outline so "Check out" and "Continue shopping" still look like buttons
+     on the white drawer. Delete this rule if you don't want the outline. */
+  .cart-items__wrapper .cart-items__empty-button,
+  .cart__checkout-button {
+    border: 1px solid #000 !important;
   }
 
   .cart-items__title {

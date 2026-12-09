@@ -4226,3 +4226,5 @@ product-recommendations:has([data-has-recommendations='false']) {
     translate: 0px var(--atc-destination, 0px);
   }
 }
+/* Bluekites: cart amounts in the site font (Poppins) instead of the serif heading font */
+.cart-items__price.cart-secondary-typography, .cart-totals__total-value.cart-secondary-typography { font-family: Poppins, sans-serif; font-weight: 600; font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: 0; }

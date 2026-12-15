@@ -42,10 +42,10 @@
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
-    {% section 'bk-marquee' %}
     <div id="header-group">
       {% sections 'header-group' %}
     </div>
+    {% section 'bk-marquee' %} <script>(function () { var m = document.querySelector('#shopify-section-bk-marquee .bk-mq'), h = document.querySelector('header-component'); if (m && h) { m.style.zIndex = '1'; h.prepend(m); } })();</script>
 
     <script>
       // Inline header height and menu style calculations to prevent layout shift

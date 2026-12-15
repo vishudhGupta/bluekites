@@ -1,0 +1,44 @@
+<style>
+.bk-mq { position: relative; overflow: hidden; width: 100%; background: {{ section.settings.bg }}; color: {{ section.settings.fg }}; font-family: Poppins, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.bk-mq__track { display: flex; width: max-content; animation: bk-mq-move {{ section.settings.speed }}s linear infinite; }
+.bk-mq:hover .bk-mq__track { animation-play-state: paused; }
+.bk-mq__group { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+.bk-mq__item { display: flex; align-items: center; margin: 0; padding: 5px 0; white-space: nowrap; }
+.bk-mq__kite { flex: none; width: 30px; height: 34px; margin: 0 26px; transform-origin: 50% 30%; animation: bk-mq-sway 2.4s ease-in-out infinite alternate; }
+.bk-mq__item:nth-child(even) .bk-mq__kite { --k1: #d81f4a; --k2: #ff6f8f; --k3: #1769c2; animation-delay: -1.2s; }
+@keyframes bk-mq-move { to { transform: translateX(-50%); } }
+@keyframes bk-mq-sway { from { transform: rotate(-12deg) translateY(1px); } to { transform: rotate(12deg) translateY(-1px); } }
+@media screen and (max-width: 749px) { .bk-mq { font-size: 13px; } .bk-mq__item { padding: 3px 0; } .bk-mq__kite { width: 25px; height: 29px; margin: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .bk-mq__track, .bk-mq__kite { animation: none; } .bk-mq { overflow-x: auto; } }
+</style>
+<div class="bk-mq" role="region" aria-label="Store highlights">
+<div class="bk-mq__track">
+{%- for n in (1..4) -%}
+<ul class="bk-mq__group"{% if n > 1 %} aria-hidden="true"{% endif %}>
+{%- for i in (1..6) -%}
+{%- assign bk_key = 'text_' | append: i -%}
+{%- assign bk_text = section.settings[bk_key] -%}
+{%- if bk_text != blank -%}
+<li class="bk-mq__item"><span>{{ bk_text | escape }}</span><svg class="bk-mq__kite" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 23c-3 2 3 4 0 6s2 3 0 5" fill="none" stroke="#5c0a1e" stroke-width="1.2" stroke-linecap="round"/><path d="M15 27l-4-2v4zM15 27l4-2v4z" style="fill:var(--k3,#d81f4a)"/><path d="M15 1L4 11l11 12z" style="fill:var(--k1,#1769c2)"/><path d="M15 1l11 10-11 12z" style="fill:var(--k2,#4aa3f0)"/><path d="M15 1L4 11l11 12 11-12z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><circle cx="11.8" cy="10.5" r="1.3" fill="#fff"/><circle cx="18.2" cy="10.5" r="1.3" fill="#fff"/><path d="M12 13.6q3 2.8 6 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></li>
+{%- endif -%}
+{%- endfor -%}
+</ul>
+{%- endfor -%}
+</div>
+</div>
+{% schema %}
+{
+"name": "Kite marquee",
+"settings": [
+{ "type": "text", "id": "text_1", "label": "Text 1", "default": "Genuine Products You Can Trust" },
+{ "type": "text", "id": "text_2", "label": "Text 2", "default": "Trusted Brands: 3M, Schülke, Smith & Nephew" },
+{ "type": "text", "id": "text_3", "label": "Text 3", "default": "Healthcare, Ayurvedic, Cosmetics & More Under One Roof" },
+{ "type": "text", "id": "text_4", "label": "Text 4", "default": "Shipping Across India with Order Tracking" },
+{ "type": "text", "id": "text_5", "label": "Text 5", "default": "Bulk & Hospital Orders Welcome" },
+{ "type": "text", "id": "text_6", "label": "Text 6" },
+{ "type": "range", "id": "speed", "label": "Scroll time (higher is slower)", "min": 20, "max": 160, "step": 5, "unit": "s", "default": 80 },
+{ "type": "color", "id": "bg", "label": "Background", "default": "#ffc933" },
+{ "type": "color", "id": "fg", "label": "Text", "default": "#5c0a1e" }
+]
+}
+{% endschema %}

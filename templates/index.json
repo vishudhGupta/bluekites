@@ -1032,7 +1032,16 @@
         "padding-block-end": 0
       }
     },
-    "service_cards_9R7Aax": {
+    "bk_services": {"type":"bk-banners","blocks":{
+"paint":{"type":"banner","settings":{"eyebrow":"","heading":"Paint Services","sub":"","button":"Explore","link":"/pages/paint-services","image_1":"shopify://shop_images/Untitled_design_23.png","accent":"#a8480a","bg1":"#fbe6d2","bg2":"#f3d9c2"}},
+"health":{"type":"banner","settings":{"eyebrow":"","heading":"Healthcare Services","sub":"","button":"Explore","link":"/pages/healthcare-services","image_1":"shopify://shop_images/Untitled_design_22.png","accent":"#0f6b5c","bg1":"#d9f1ec","bg2":"#c3e4de"}},
+"tours":{"type":"banner","settings":{"eyebrow":"","heading":"Tours & Travels","sub":"","button":"Explore","link":"/pages/tours-travels","image_1":"shopify://shop_images/Untitled_design_18.png","accent":"#2f6b33","bg1":"#e2efd8","bg2":"#cfe2c2"}},
+"software":{"type":"banner","settings":{"eyebrow":"","heading":"Software Development","sub":"","button":"Explore","link":"/pages/software-development-services","image_1":"shopify://shop_images/Untitled_design_19.png","accent":"#1f3f8f","bg1":"#dde7f8","bg2":"#c6d6ee"}},
+"insurance":{"type":"banner","settings":{"eyebrow":"","heading":"Insurance","sub":"","button":"Explore","link":"/pages/insurance-service","image_1":"shopify://shop_images/Untitled_design_20.png","accent":"#0b5a8a","bg1":"#d8ebfa","bg2":"#a9d0f0"}},
+"estate":{"type":"banner","settings":{"eyebrow":"","heading":"Real Estate","sub":"","button":"Explore","link":"/pages/real-estate","image_1":"shopify://shop_images/Untitled_design_17.png","accent":"#6d1228","bg1":"#f6dfe4","bg2":"#e9ccd3"}}
+},"block_order":["paint","health","tours","software","insurance","estate"],"settings":{"title":"Our services","look":"mini","mt":20,"mb":28}},
+"service_cards_9R7Aax": {
+      "disabled": true,
       "type": "service_cards",
       "blocks": {
         "service_card_gqyben": {
@@ -1333,6 +1342,7 @@
     "blocks_dhyLKm",
     "blocks_mXgmyC",
     "custom_liquid_jQ3gmw",
+    "bk_services",
     "service_cards_9R7Aax",
     "whyus_XEjggw",
     "section_UeE3JB"

@@ -1,0 +1,1336 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_iLBwPd": {
+      "type": "hero",
+      "blocks": {
+        "slide_whqEN6": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/blue_kites_cosmetics_banner_2400x800_24b5826d-0eb7-4831-8877-e4d673ed9df0.png",
+            "background_image_mobile": "shopify://shop_images/Blue_Kites_Natural_Cosmetics.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_6ipCY9": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Blue_Kites_First-Aid_Care_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c12_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_766XV6": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Medi-Tape_Hypo-Allergenic_Surgical_Tape_Ad.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_gPzMtp": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/RW_Hygiene_Solutions_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c11_M.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_yLeqhq": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Ayurvedic_Wellness_Products_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c10_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_hjQpz9": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Advanced_Hygiene_Solutions_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c9_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_nWBbCn": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Syringes_and_Needles__Quality_Healthcare_Essentials.png",
+            "background_image_mobile": "shopify://shop_images/c8_m.png",
+            "eyebrow": "New Collection",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_fQK4Pj": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Trusted_Products_Brighter_Lives.png",
+            "background_image_mobile": "shopify://shop_images/c7_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_TWK6tL": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Blue_Kites_MedTech_Healthcare_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c6_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_7NkdXz": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/The_Feminine_Hygiene_Store_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c5_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_rMwAJp": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/3M_Healthcare_Essentials_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c4_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_i4kytj": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Blue_Kites_Hospital_Supplies_Banner.png",
+            "background_image_mobile": "shopify://shop_images/c3_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_cVJepf": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Blue_Kites_Global_Healthcare_Solutions.png",
+            "background_image_mobile": "shopify://shop_images/c2_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        },
+        "slide_488Mi6": {
+          "type": "slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Global_Health_and_Safety_Solutions.png",
+            "background_image_mobile": "shopify://shop_images/c1_m.png",
+            "eyebrow": "",
+            "heading": "",
+            "description": "",
+            "button_label": "Shop now",
+            "button_link": "",
+            "show_social_card": false,
+            "social_card_title": "Post of the day",
+            "social_card_tag": "Social",
+            "social_url": "",
+            "social_platform": "auto",
+            "social_enable_embed": true,
+            "social_link_label": "View post",
+            "social_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_whqEN6",
+        "slide_6ipCY9",
+        "slide_766XV6",
+        "slide_gPzMtp",
+        "slide_yLeqhq",
+        "slide_hjQpz9",
+        "slide_nWBbCn",
+        "slide_fQK4Pj",
+        "slide_TWK6tL",
+        "slide_7NkdXz",
+        "slide_rMwAJp",
+        "slide_i4kytj",
+        "slide_cVJepf",
+        "slide_488Mi6"
+      ],
+      "disabled": true,
+      "name": "t:names.hero",
+      "settings": {
+        "section_height": "small",
+        "section_height_custom": 40,
+        "section_height_mobile": 92,
+        "content_max_width": 500,
+        "content_top_offset": 40,
+        "content_top_offset_mobile": 60,
+        "card_width": 330,
+        "overlay_opacity": 30,
+        "glass_opacity": 37,
+        "glass_blur": 17,
+        "autoplay": true,
+        "autoplay_speed": 3,
+        "show_arrows": true,
+        "show_dots": true,
+        "color_scheme": "scheme-5"
+      }
+    },
+    "17926484236753bbcd": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_5a6a259_X37Hcd": {
+          "type": "ai_gen_block_5a6a259",
+          "settings": {
+            "placeholder": "Search products",
+            "button_label": "Search",
+            "product_limit": 6,
+            "show_categories": true,
+            "categories": [],
+            "full_width": true,
+            "content_width": 0,
+            "padding": 14,
+            "bg_start": "#5e0f12",
+            "bg_end": "#800000",
+            "accent": "#d4ab55",
+            "button_text_color": "#000000",
+            "brand_color": "#800000"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_5a6a259_X37Hcd"
+      ],
+      "name": "Search Bar",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "1791636496e088abd9": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_9350791_kU89mq": {
+          "type": "ai_gen_block_9350791",
+          "settings": {
+            "slide_1_image": "shopify://shop_images/banner_3_2400x600_7301544f-f0ce-44ae-8a90-850a5490d64b.jpg",
+            "slide_1_mobile_image": "shopify://shop_images/mobile_3_schulke_1000x700_d9dc6015-39bd-4395-a62a-d3da64181b3e.jpg",
+            "slide_1_show_text": false,
+            "slide_1_badge": "New arrivals",
+            "slide_1_heading": "Discover Your Next Favourite",
+            "slide_1_subtitle": "Thoughtful finds for every day, all in one place.",
+            "slide_1_button_label": "Shop Now",
+            "slide_1_button_link": "",
+            "slide_2_image": "shopify://shop_images/banner_1_2400x600_08b6c750-5662-41b4-b1cd-2f6a43249e42.jpg",
+            "slide_2_mobile_image": "shopify://shop_images/mobile_1_trusted-brands_1000x700_2cf1d810-8ae2-44cc-a850-3f09d8c43c15.jpg",
+            "slide_2_show_text": false,
+            "slide_2_badge": "Explore more",
+            "slide_2_heading": "Find something made for you",
+            "slide_2_subtitle": "Explore a considered range of everyday essentials.",
+            "slide_2_button_label": "Explore now",
+            "slide_2_button_link": "",
+            "slide_3_image": "shopify://shop_images/banner_6_2400x600_c8a58bcd-b8df-44e4-8fbc-764c926e91dc.jpg",
+            "slide_3_mobile_image": "shopify://shop_images/mobile_6_ayurvedic_1000x700_3fe1e27e-f0d9-445d-be9a-45127d25e5c6.jpg",
+            "slide_3_show_text": false,
+            "slide_3_badge": "Bluekites Global",
+            "slide_3_heading": "Everyday picks, made simple",
+            "slide_3_subtitle": "Browse products chosen to fit your day.",
+            "slide_3_button_label": "Shop Now",
+            "slide_3_button_link": "",
+            "slide_4_image": "shopify://shop_images/banner_4_2400x600_1327c91e-3df9-4c45-949e-fa6c121508fc.jpg",
+            "slide_4_mobile_image": "shopify://shop_images/mobile_4_health-safety_1000x700_b3e8fef5-bd96-4fb2-a9a8-d59f050e94d0.jpg",
+            "slide_4_show_text": true,
+            "slide_4_badge": "",
+            "slide_4_heading": "",
+            "slide_4_subtitle": "",
+            "slide_4_button_label": "Shop Now",
+            "slide_4_button_link": "",
+            "slide_5_image": "shopify://shop_images/banner_8_2400x600_cff48f40-3bb0-4ad0-802c-0925f7de4cba.jpg",
+            "slide_5_mobile_image": "shopify://shop_images/mobile_8_natural-cosmetics_1000x700_ed95b7ca-a3c4-4e78-8499-cf2fb78d9fd0.jpg",
+            "slide_5_show_text": true,
+            "slide_5_badge": "",
+            "slide_5_heading": "",
+            "slide_5_subtitle": "",
+            "slide_5_button_label": "Shop Now",
+            "slide_5_button_link": "",
+            "slide_6_image": "shopify://shop_images/banner_2_2400x600_acfae874-48a2-4b12-802f-e12bbf630066.jpg",
+            "slide_6_mobile_image": "shopify://shop_images/mobile_2_syringe-needles_1000x700_9e50d080-dc5b-4e87-b3fc-30e9ed812f61.jpg",
+            "slide_6_show_text": true,
+            "slide_6_badge": "",
+            "slide_6_heading": "",
+            "slide_6_subtitle": "",
+            "slide_6_button_label": "Shop Now",
+            "slide_6_button_link": "",
+            "slide_7_image": "shopify://shop_images/banner_7_2400x600_f332821d-632c-4c13-aac1-378acda82757.jpg",
+            "slide_7_mobile_image": "shopify://shop_images/mobile_7_tapes-bandage_1000x700_384813ac-4d70-4a12-8ed5-5dc3f2ce8c42.jpg",
+            "slide_7_show_text": true,
+            "slide_7_badge": "",
+            "slide_7_heading": "",
+            "slide_7_subtitle": "",
+            "slide_7_button_label": "Shop Now",
+            "slide_7_button_link": "",
+            "slide_8_image": "shopify://shop_images/banner_5_2400x600_a77d3cff-7e6f-4f43-95d2-b109e7127cda.jpg",
+            "slide_8_mobile_image": "shopify://shop_images/mobile_5_healthcare-products_1000x700_7ac4c1b0-6993-4453-8b76-78c1943f7aff.jpg",
+            "slide_8_show_text": true,
+            "slide_8_badge": "",
+            "slide_8_heading": "",
+            "slide_8_subtitle": "",
+            "slide_8_button_label": "Shop Now",
+            "slide_8_button_link": "",
+            "autoplay": true,
+            "autoplay_interval": 5,
+            "image_focus": "center center",
+            "scrim_strength": 60,
+            "gradient_start": "#102a56",
+            "gradient_end": "#1769aa",
+            "text_color": "#ffffff",
+            "badge_background": "#f4c95d",
+            "badge_text_color": "#17243a",
+            "button_background": "#ffffff",
+            "button_text_color": "#102a56",
+            "button_hover_background": "#f4c95d",
+            "button_hover_text_color": "#17243a",
+            "corner_radius": 12,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_9350791_kU89mq"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 20,
+        "padding-block-end": 10
+      }
+    },
+    "17916347311e31a935": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c09e86b_rpwdci": {
+          "type": "ai_gen_block_c09e86b",
+          "settings": {
+            "heading": "Amazing Deals of the Day",
+            "products": [
+              "nulife-latex-examination-gloves",
+              "bd-venflon-22g-blue-pack-of-50-units",
+              "bluekites-lithium-heparine-tubes-200",
+              "bluekites-tongue-depressor-wooden-200-units",
+              "medister-advance-hand-sanitizer-or-handrub-100mlx5",
+              "schulke-mikrozid-25-surface-disinfectant",
+              "tincture-500ml",
+              "bluekites-gond-katira-katora-gum-crystal-natural-gum-without-any-preservatives-healthier-summer-option-250gm",
+              "bluekites-isabgol-husk",
+              "bluekites-herbal-vitamin-b12-powder-chocolate-flavour-250gm-pack-of-2",
+              "khadi-noyona-handmade-soap-pack-of-3",
+              "khadi-noyona-natural-cold-pressed-coconut-hair-oil-for-hair-skin-care-oil-200-ml",
+              "bluekites-countryside-natural-lemon-green-tea-powder-drink-25-sachets",
+              "bluekites-multifold-tissue-dispenser-white-with-grey-nozzle-abs-material"
+            ],
+            "timer_label": "Ends in",
+            "timer_mode": "daily",
+            "end_time": " 2026-12-61T23:59:59+05:30",
+            "hide_block_when_ended": false,
+            "autoplay": true,
+            "autoplay_speed": 4,
+            "button_label": "Add to cart",
+            "sold_out_label": "Sold out",
+            "section_background": "#fff9e8",
+            "blob_one": "#fff44f",
+            "blob_two": "#a3e635",
+            "button_background": "#000000",
+            "button_text": "#ffffff",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c09e86b_rpwdci"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 20,
+        "padding-block-end": 20
+      }
+    },
+    "feature_product_bLRpkG": {
+      "type": "feature_product",
+      "blocks": {
+        "product_cBEFiR": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-faceshield-pack-of-5-flexible-material",
+            "badge_text": ""
+          }
+        },
+        "product_eFC44i": {
+          "type": "product",
+          "settings": {
+            "product": "aero-comfort-nebulizer-machine-for-adults-kids-nebulizer-machine-with-mouthpiece-for-home-use",
+            "badge_text": ""
+          }
+        },
+        "product_BzYRde": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-ip-aloe-vera-handrub-sanitizer-100ml-pack-of-5",
+            "badge_text": ""
+          }
+        },
+        "product_tYFeJG": {
+          "type": "product",
+          "settings": {
+            "product": "bacillo-floor-disinfectant",
+            "badge_text": ""
+          }
+        },
+        "product_hEBTeQ": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-pill-box-weekly-pill-organizer",
+            "badge_text": ""
+          }
+        },
+        "product_LfnEfW": {
+          "type": "product",
+          "settings": {
+            "product": "transparent-hot-water-bag-for-pain-relief-multi-color",
+            "badge_text": ""
+          }
+        },
+        "product_cfgNib": {
+          "type": "product",
+          "settings": {
+            "product": "bella-neem-aloe-vera-soap-75-gm-pack-of-4",
+            "badge_text": ""
+          }
+        },
+        "product_wJiBa3": {
+          "type": "product",
+          "settings": {
+            "product": "khadi-noyona-herbal-mehndi",
+            "badge_text": ""
+          }
+        },
+        "product_RpPnnc": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-honey-250g",
+            "badge_text": ""
+          }
+        },
+        "product_FegtQd": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-evergreen-pure-light-loose-green-tea-instant-tea-zero-calories-improves-metabolism-400gm-powder",
+            "badge_text": ""
+          }
+        },
+        "product_qVJ7Kr": {
+          "type": "product",
+          "settings": {
+            "product": "bluekites-imats-urinal-screen",
+            "badge_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_cBEFiR",
+        "product_eFC44i",
+        "product_BzYRde",
+        "product_tYFeJG",
+        "product_hEBTeQ",
+        "product_LfnEfW",
+        "product_cfgNib",
+        "product_wJiBa3",
+        "product_RpPnnc",
+        "product_FegtQd",
+        "product_qVJ7Kr"
+      ],
+      "name": "Feature product strip",
+      "settings": {
+        "heading": "Featured Products",
+        "subheading": "Popular picks from our healthcare, hygiene, personal care and food range",
+        "view_all_url": "",
+        "view_all_label": "View all",
+        "show_timer": false,
+        "end_time": "2026-12-31T23:59:59+05:30",
+        "button_label": "Add To Cart",
+        "options_label": "Choose options",
+        "sold_out_label": "Sold out",
+        "from_label": "From",
+        "color_palette": "blue",
+        "section_background": "#eef5fb",
+        "header_background": "#1769aa",
+        "header_text": "#ffffff",
+        "button_background": "#102a56",
+        "button_text": "#ffffff",
+        "show_arrows": true,
+        "card_width": 168,
+        "card_gap": 8,
+        "card_radius": 6,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "179398877116e974b8": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_wNQyDf": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Surgical Products",
+            "subheading": "Quality instruments and supplies for clinical and surgical use.",
+            "products": [
+              "bluekites-walking-stick",
+              "bluekites-blue-apron-60-gsm-disposable-ideal-for-hospitals-labs-industries-pack-of-2",
+              "oxynox-portable-oxygen-cylinder-can-with-inbuilt-mask-2-pack-18-l-multicolor",
+              "bluekites-linen-trolley",
+              "bluekites-overbed-table-m-s-top",
+              "examination-gloves",
+              "bluekites-diaper-pants",
+              "naulakha-curomed-anti-decubitus-bubble-air-mattress-and-pump-roll-over-image-to-zoom-in-anti-decubitus-air-pump-and-bubble-mattress-for-prevention-of-bed-sores-massage"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_wNQyDf"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "blocks_gMUwJV": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_ti7Hmb": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Handrub and Disinfectants",
+            "subheading": "Hand rubs and disinfectants for everyday hygiene and cleanliness.",
+            "products": [
+              "sterillium-hand-rub",
+              "bactorub-hand-sanitizer",
+              "sterhandrub-500ml-pack-of-3",
+              "sterifect-handrub-handsanitizer-5-litre",
+              "bodedex-forte-500ml-dl-reqd",
+              "gigasept-pearls-1-5kg",
+              "3m-avagard-pvp-7-5-wv-surgical-scrub-500ml-dl-reqd",
+              "microshield-pvp-7-5-1250ml-refill-pack-for-dispensers",
+              "bluekites-antiseptic-solution-1l-pack-of-2",
+              "schulke-mikrozid-25-surface-disinfectant"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_ti7Hmb"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "blocks_GCznkH": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_xXqyga": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Healthcare",
+            "subheading": "Everyday health and wellness essentials for you and your family.",
+            "products": [
+              "bluekites-suvarnaprashan-gold-drops-10ml-pack-of-3",
+              "baby-wipes-superdry-green-pack-of-2-80x2",
+              "bluekites-aptiviz-ayurvedic-liver-enzyme-syrup-200ml-pack-of-2",
+              "bluekites-glucose-with-vitamin-c-orange-energy-drink-1kg-pack-of-2",
+              "bluekites-biorich-baby-massage-oil-with-natural-source-of-vitamin-a-d-e-olive-oil-100ml-pack-of-5",
+              "bluekites-roll-on-inhale-ayurvedic-pack-of-5",
+              "bluekites-ayurvedic-squitto-cream-mosquito-repellent-cream-pack-of-5-30gm",
+              "bluekites-glycovit-multivitamin-multimineral-syrup-200ml-pack-of-3"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_xXqyga"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "blocks_3kXXww": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_DAxay8": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Cosmetics",
+            "subheading": "Skincare and beauty products for your daily routine.",
+            "products": [
+              "bluekites-blustergard-cucumber-extract-refreshing-showergel-bodywash-220ml-pack-of-2",
+              "khadi-noyona-body-wash",
+              "bluekites-phizglow-cream-20gm-pack-of-3",
+              "bluekites-karanj-oil-pack-of-3"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_DAxay8"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "blocks_dhyLKm": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_ymC8QU": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Food and Gourmet",
+            "subheading": "Fine foods and gourmet picks for your kitchen and table.",
+            "products": [
+              "bluekites-avocado-oil-915ml",
+              "bluekites-instant-coffee-premix-25-sachets",
+              "bluekites-gulkand-200gm-200-gm-pack-of-3"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_ymC8QU"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "blocks_mXgmyC": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_8714476_JFhXpy": {
+          "type": "ai_gen_block_8714476",
+          "settings": {
+            "heading": "Home and Kitchen",
+            "subheading": "Everyday essentials for your home and kitchen.",
+            "products": [
+              "bluekites-pump-dispenser",
+              "bluekites-sprayer-bottle-1-5-litre"
+            ],
+            "desktop_visible": 6,
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_8714476_JFhXpy"
+      ],
+      "name": "Catogories",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "custom_liquid_jQ3gmw": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Category section",
+      "settings": {
+        "custom_liquid": "<style>\n.bk-svc {\n  /* ---- Edit these ---- */\n  --svc-page-bg: #ffffff;\n  --svc-bar: #800000;\n  --svc-bar-text: #ffffff;\n  --svc-body: #eef4fb;\n  --svc-card: #ffffff;\n  --svc-title: #111111;\n  --svc-text: #6b7280;\n  --svc-btn: #13294b;\n  --svc-cols: 6;\n  --svc-top: 24px;\n  --svc-bottom: 24px;\n  --svc-max: 1440px;      /* same width as Featured Products */\n  --svc-gutter: 32px;     /* total side space on screens narrower than max */\n  --svc-ratio: 1 / 1;\n\n  background: var(--svc-page-bg);\n  padding-block: var(--svc-top) var(--svc-bottom);\n}\n.bk-svc *,\n.bk-svc *::before,\n.bk-svc *::after { box-sizing: border-box; }\n\n/* Panel */\n.bk-svc__panel {\n  width: min(calc(100% - var(--svc-gutter)), var(--svc-max));\n  margin-inline: auto;\n  border-radius: 12px;\n  overflow: hidden;\n  background: var(--svc-body);\n}\n\n/* Header bar */\n.bk-svc__bar {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 14px 20px 12px;\n  background: var(--svc-bar);\n  color: var(--svc-bar-text);\n}\n.bk-svc__bar-text { min-width: 0; }\n.bk-svc__heading {\n  margin: 0;\n  color: var(--svc-bar-text);\n  font-family: inherit;\n  font-weight: bold;\n  font-size: clamp(20px, 2vw, 28px);\n  line-height: 1.2;\n}\n.bk-svc__sub {\n  margin: 2px 0 0;\n  font-size: 13px;\n  line-height: 1.4;\n  opacity: .95;\n}\n/* Body + grid */\n.bk-svc__body { padding: 16px; }\n.bk-svc__grid {\n  display: grid;\n  grid-template-columns: repeat(var(--svc-cols, 6), minmax(0, 1fr));\n  gap: 8px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n.bk-svc__item { min-width: 0; margin: 0; padding: 0; }\n\n/* Card */\n.bk-svc__card {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  padding: 6px;\n  background: var(--svc-card);\n  border-radius: 6px;\n  box-shadow: 0 1px 2px rgba(16, 24, 40, .06);\n  transition: transform .25s ease, box-shadow .25s ease;\n}\n.bk-svc__card:hover {\n  transform: translateY(-3px);\n  box-shadow: 0 12px 28px -12px rgba(16, 24, 40, .28);\n}\n\n.bk-svc__media {\n  position: relative;\n  display: grid;\n  place-items: center;\n  aspect-ratio: var(--svc-ratio, 1 / 1);\n  overflow: hidden;\n  background: #f3f4f6;\n  border-radius: 4px;\n}\n.bk-svc__img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .5s ease;\n}\n.bk-svc__card:hover .bk-svc__img { transform: scale(1.06); }\n\n/* Placeholder (remove once you add real images) */\n.bk-svc__ph {\n  display: grid;\n  place-items: center;\n  width: 100%;\n  height: 100%;\n  color: #9ca3af;\n}\n.bk-svc__ph svg { width: 36%; height: auto; opacity: .55; }\n\n.bk-svc__badge {\n  position: absolute;\n  top: 6px;\n  right: 6px;\n  z-index: 1;\n  padding: 2px 6px;\n  font-size: 9px;\n  font-weight: 600;\n  color: #fff;\n  background: #2b2b2b;\n  border-radius: 4px;\n}\n\n.bk-svc__content {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px 2px 2px;\n}\n.bk-svc__title {\n  margin: 0;\n  color: var(--svc-title);\n  font-family: inherit;\n  font-size: 13px;\n  font-weight: 700;\n  line-height: 1.35;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.bk-svc__title-link { color: inherit; text-decoration: none; }\n.bk-svc__title-link::after { content: \"\"; position: absolute; inset: 0; z-index: 2; }\n.bk-svc__title-link:focus-visible { outline: none; }\n.bk-svc__card:has(.bk-svc__title-link:focus-visible) { outline: 2px solid var(--svc-btn); outline-offset: 2px; }\n\n.bk-svc__text {\n  margin: 0;\n  color: var(--svc-text);\n  font-size: 11px;\n  line-height: 1.45;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n\n/* Glassmorphism maroon button */\n.bk-svc__btn {\n  --glass-maroon: 128, 0, 0;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 32px;\n  margin-top: auto;\n  padding: 0 10px;\n  font-size: 12px;\n  font-weight: 700;\n  letter-spacing: .02em;\n  color: #fff;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);\n  background: linear-gradient(135deg, rgba(var(--glass-maroon), .92) 0%, rgba(var(--glass-maroon), .78) 100%);\n  -webkit-backdrop-filter: blur(10px) saturate(160%);\n  backdrop-filter: blur(10px) saturate(160%);\n  border: 1px solid rgba(255, 255, 255, .35);\n  border-radius: 6px;\n  box-shadow: 0 4px 14px rgba(var(--glass-maroon), .35), inset 0 1px 0 rgba(255, 255, 255, .35);\n  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;\n}\n.bk-svc__content > .bk-svc__btn { margin-top: auto; }\n.bk-svc__content > :nth-last-child(2) { margin-bottom: 6px; }\n.bk-svc__card:hover .bk-svc__btn {\n  background: linear-gradient(135deg, rgba(var(--glass-maroon), 1) 0%, rgba(var(--glass-maroon), .88) 100%);\n  box-shadow: 0 6px 18px rgba(var(--glass-maroon), .5), inset 0 1px 0 rgba(255, 255, 255, .45);\n  transform: translateY(-1px);\n}\n\n/* Contact / CTA tile */\n.bk-svc__card--cta .bk-svc__media { background: color-mix(in srgb, var(--svc-bar) 10%, #fff); }\n.bk-svc__cta-icon { display: grid; place-items: center; width: 44%; color: var(--svc-bar); }\n.bk-svc__cta-icon svg { width: 100%; height: auto; }\n\n/* Medium devices (tablets): 3 columns */\n@media screen and (max-width: 1099px) {\n  .bk-svc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }\n  .bk-svc__body { padding: 12px; }\n  .bk-svc__title { font-size: 14px; }\n  .bk-svc__text { font-size: 12px; }\n}\n\n/* Small devices (phones): 2 columns */\n@media screen and (max-width: 749px) {\n  .bk-svc { padding-block: calc(var(--svc-top) * .6) calc(var(--svc-bottom) * .6); }\n  .bk-svc__panel { width: calc(100% - 24px); }\n  .bk-svc__bar { padding: 10px 12px 8px; }\n  .bk-svc__heading { font-size: 18px; }\n  .bk-svc__sub { font-size: 11px; }\n  .bk-svc__body { padding: 8px; }\n  .bk-svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n  .bk-svc__card { padding: 5px; }\n  .bk-svc__content { padding: 7px 2px 2px; }\n  .bk-svc__title { font-size: 13px; }\n  .bk-svc__text { font-size: 11px; }\n  .bk-svc__btn { min-height: 36px; font-size: 12px; }\n}\n\n/* Very small phones */\n@media screen and (max-width: 359px) {\n  .bk-svc__panel { width: calc(100% - 16px); }\n  .bk-svc__grid { gap: 6px; }\n  .bk-svc__title { font-size: 12px; }\n  .bk-svc__text { font-size: 10.5px; }\n}\n\n/* Touch devices: skip hover lift */\n@media (hover: none) {\n  .bk-svc__card:hover { transform: none; }\n  .bk-svc__card:hover .bk-svc__img { transform: none; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bk-svc__card, .bk-svc__img, .bk-svc__btn { transition: none !important; }\n}\n</style>\n\n<section class=\"bk-svc\" aria-labelledby=\"bk-svc-heading\">\n  <div class=\"bk-svc__panel\">\n\n    <header class=\"bk-svc__bar\">\n      <div class=\"bk-svc__bar-text\">\n        <h2 class=\"bk-svc__heading\" id=\"bk-svc-heading\">Categories</h2>\n        <p class=\"bk-svc__sub\">Everything we offer, all in one place</p>\n      </div>\n    </header>\n\n    <div class=\"bk-svc__body\">\n      <ul class=\"bk-svc__grid\" role=\"list\">\n\n        <!-- Card 1 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <!-- Replace the placeholder below with: <img class=\"bk-svc__img\" src=\"IMAGE-URL\" alt=\"Service title\" loading=\"lazy\" width=\"800\" height=\"800\"> -->\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1766325693394-138c599bd739?auto=format&fit=crop&w=800&q=85\" alt=\"Surgical instruments and medical equipment\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekitesglobal.com/collections/surgical-products\" class=\"bk-svc__title-link\">Surgical Products</a></h3>\n              <p class=\"bk-svc__text\">Quality instruments and supplies for clinical and surgical use.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n\n        <!-- Card 2 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1583947581279-4eec08383c38?auto=format&fit=crop&w=800&q=85\" alt=\"Hand sanitizer and disinfectant products\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekitesglobal.com/collections/raman-weil\" class=\"bk-svc__title-link\">Hand Rub &amp; Disinfectants</a></h3>\n              <p class=\"bk-svc__text\">Hand rubs and disinfectants for everyday hygiene and cleanliness.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n\n        <!-- Card 3 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1683899473434-3f9012bc804b?auto=format&fit=crop&w=800&q=85\" alt=\"Healthcare and medical supplies\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekitesglobal.com/collections/healthcare-services\" class=\"bk-svc__title-link\">Health Care</a></h3>\n              <p class=\"bk-svc__text\">Everyday health and wellness essentials for you and your family.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n\n        <!-- Card 4 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1762651356493-c492ca111a07?auto=format&fit=crop&w=800&q=85\" alt=\"Skincare and cosmetics products\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekitesglobal.com/pages/collections-cosmetics\" class=\"bk-svc__title-link\">Cosmetics</a></h3>\n              <p class=\"bk-svc__text\">Skincare and beauty products for your daily routine.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n\n        <!-- Card 5 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1762926627752-37e9b6b42a26?auto=format&fit=crop&w=800&q=85\" alt=\"Gourmet food and packaged products\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekitesglobal.com/collections/food-and-gourmet\" class=\"bk-svc__title-link\">Food and Gourmet</a></h3>\n              <p class=\"bk-svc__text\">Fine foods and gourmet picks for your kitchen and table.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n\n        <!-- Card 6 -->\n        <li class=\"bk-svc__item\">\n          <article class=\"bk-svc__card\">\n            <div class=\"bk-svc__media\">\n              <img class=\"bk-svc__img\" src=\"https://images.unsplash.com/photo-1772729756487-4f0169ee28e5?auto=format&fit=crop&w=800&q=85\" alt=\"Travel destination landscape\" loading=\"lazy\" width=\"800\" height=\"800\">\n            </div>\n            <div class=\"bk-svc__content\">\n              <h3 class=\"bk-svc__title\"><a href=\"https://bluekites.co.in/travel-services\" class=\"bk-svc__title-link\">Tours and Travels</a></h3>\n              <p class=\"bk-svc__text\">Plan your next trip with tours and travel services.</p>\n              <span class=\"bk-svc__btn\" aria-hidden=\"true\">Browse</span>\n            </div>\n          </article>\n        </li>\n      </ul>\n    </div>\n  </div>\n</section>",
+        "color_scheme": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "service_cards_9R7Aax": {
+      "type": "service_cards",
+      "blocks": {
+        "service_card_gqyben": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_23.png",
+            "badge": "",
+            "title": "Paint Services",
+            "description": "",
+            "link_page": "paint-services",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        },
+        "service_card_UDPHNM": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_22.png",
+            "badge": "",
+            "title": "Healthcare Services",
+            "description": "",
+            "link_page": "healthcare-services",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        },
+        "service_card_TCtPtC": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_18.png",
+            "badge": "",
+            "title": "Tours & Travels",
+            "description": "",
+            "link_page": "tours-travels",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        },
+        "service_card_4Jb4PG": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_19.png",
+            "badge": "",
+            "title": "Software Development",
+            "description": "",
+            "link_page": "software-development-services",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        },
+        "service_card_z8XqVA": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_20.png",
+            "badge": "",
+            "title": "Insurance",
+            "description": "",
+            "link_page": "insurance-service",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        },
+        "service_card_y8cAwm": {
+          "type": "service_card",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_17.png",
+            "badge": "",
+            "title": "Real Estate",
+            "description": "",
+            "link_page": "real-estate",
+            "custom_url": "",
+            "button_label": "Explore service",
+            "open_in_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "service_card_gqyben",
+        "service_card_UDPHNM",
+        "service_card_TCtPtC",
+        "service_card_4Jb4PG",
+        "service_card_z8XqVA",
+        "service_card_y8cAwm"
+      ],
+      "name": "Service cards",
+      "settings": {
+        "bar_heading": "Our Services",
+        "bar_subheading": "What We Can Help You With",
+        "bar_font": "playfair_display_n7",
+        "view_all_label": "",
+        "view_all_link": "",
+        "per_row": 6,
+        "image_ratio": "1 / 1",
+        "match_page_width": true,
+        "max_width": 1200,
+        "padding_top": 44,
+        "padding_bottom": 44,
+        "page_bg": "#ffffff",
+        "header_color": "#800000",
+        "header_text_color": "#ffffff",
+        "panel_background": "#eef4fb",
+        "card_background": "#ffffff",
+        "title_color": "#111111",
+        "text_color": "#5c6478",
+        "button_color": "#800000",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "whyus_XEjggw": {
+      "type": "whyus",
+      "blocks": {
+        "item_j4RLBw": {
+          "type": "item",
+          "settings": {
+            "icon": "expertise",
+            "title": "Multi-domain Expertise",
+            "text": "Diverse business verticals for all your needs."
+          }
+        },
+        "item_aVPc7X": {
+          "type": "item",
+          "settings": {
+            "icon": "global",
+            "title": "Global Sourcing Network",
+            "text": "Strong network of manufacturers & suppliers worldwide."
+          }
+        },
+        "item_EhR4zz": {
+          "type": "item",
+          "settings": {
+            "icon": "export",
+            "title": "Export Capabilities",
+            "text": "Seamless export support & global logistics."
+          }
+        },
+        "item_p8kGkH": {
+          "type": "item",
+          "settings": {
+            "icon": "quality",
+            "title": "Quality & Compliance",
+            "text": "ISO standards, certified processes & quality assurance."
+          }
+        }
+      },
+      "block_order": [
+        "item_j4RLBw",
+        "item_aVPc7X",
+        "item_EhR4zz",
+        "item_p8kGkH"
+      ],
+      "name": "Why us",
+      "settings": {
+        "heading": "Why Choose Bluekites",
+        "subheading": "Multiple Industries, One mutual Network",
+        "color_scheme": "",
+        "background_color": "#fcfbfa",
+        "mint_color": "#98fbcb",
+        "lime_color": "#d8f56a",
+        "heading_color": "#3a1e25",
+        "subheading_color": "#4a2a30",
+        "card_background": "#ffffff",
+        "card_border_color": "#dccfd0",
+        "icon_color": "#4a242c",
+        "card_title_color": "#3a1e25",
+        "card_text_color": "#4a2a30",
+        "glass_opacity": 55,
+        "glass_blur": 16,
+        "card_gap": 10,
+        "card_radius": 0,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "section_UeE3JB": {
+      "type": "section",
+      "blocks": {
+        "contact_form_mjLX3q": {
+          "type": "contact-form",
+          "settings": {
+            "eyebrow": "Contact us",
+            "heading": "Get in touch",
+            "subheading": "Have a question about an order or a product? Send us a message and our team will get back to you.",
+            "badge_title": "Usually replies within 24 hours",
+            "badge_text": "Mon–Sat, 10am–7pm IST",
+            "form_heading": "Send us a message",
+            "footnote": "Fields marked * are required.",
+            "topic_label": "Topic",
+            "topics": "Order support, Product question, Partnership, Other",
+            "name_placeholder": "Your name",
+            "email_placeholder": "you@example.com",
+            "phone_placeholder": "+91",
+            "message_placeholder": "How can we help you?",
+            "optional_label": "Optional",
+            "success_link_label": "Send another message",
+            "background_color": "#f6f8fa",
+            "text_color": "#0f172a",
+            "panel_text_color": "#ffffff",
+            "highlight_color": "#d9a9b3",
+            "accent_color": "#1769aa",
+            "accent_text_color": "#ffffff",
+            "corner_radius": 12,
+            "style_submit": true,
+            "show_card": true,
+            "glass_color": "#5a1827",
+            "glass_opacity": 60,
+            "glass_blur": 18,
+            "soft_glow": true,
+            "glow_color": "#cfe3e1",
+            "error_required": "This field is required.",
+            "error_email": "Enter a valid email address, like name@example.com.",
+            "error_phone": "Enter a valid phone number.",
+            "block_height": 80,
+            "full_bleed": true,
+            "width": "custom",
+            "custom_width": 50,
+            "width_mobile": "custom",
+            "custom_width_mobile": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "submit-button": {
+              "type": "contact-form-submit-button",
+              "static": true,
+              "settings": {
+                "label": "Submit",
+                "style_class": "button",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "contact_form_mjLX3q"
+      ],
+      "name": "t:names.contact_form",
+      "settings": {
+        "horizontal_layout": false,
+        "glass_effect": true,
+        "glass_opacity": 70,
+        "glass_blur": 16,
+        "soft_glow": true,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "full-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-1",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "hero_iLBwPd",
+    "17926484236753bbcd",
+    "1791636496e088abd9",
+    "17916347311e31a935",
+    "feature_product_bLRpkG",
+    "179398877116e974b8",
+    "blocks_gMUwJV",
+    "blocks_GCznkH",
+    "blocks_3kXXww",
+    "blocks_dhyLKm",
+    "blocks_mXgmyC",
+    "custom_liquid_jQ3gmw",
+    "service_cards_9R7Aax",
+    "whyus_XEjggw",
+    "section_UeE3JB"
+  ]
+}

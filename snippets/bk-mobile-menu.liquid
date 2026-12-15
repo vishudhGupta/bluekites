@@ -115,3 +115,16 @@ body:has(#Details-menu-drawer-container[open]) :is(.whatsapp-floating-button, .l
   if (root && window.MutationObserver) new MutationObserver(build).observe(root, { childList: true, subtree: true });
 })();
 </script>
+<style>
+/* Bluekites desktop categories: clean line style, same maroon, cream and gold */
+@media screen and (min-width: 750px) {
+body #header-component .menu-list__list-item:not([slot=overflow]) > .menu-list__link, body #header-component .menu-list__list-item[slot=more] .menu-list__link { margin-inline: 0; padding: 9px 13px; gap: 9px; border: 0 !important; border-radius: 0; background-color: transparent !important; background-image: linear-gradient(var(--bk-gold, #d9b77e), var(--bk-gold, #d9b77e)); background-repeat: no-repeat; background-position: center bottom; background-size: 0 2px; color: var(--bk-cream, #fff) !important; font-size: 13.5px; font-weight: 500; letter-spacing: .01em; box-shadow: none !important; transition: background-size .28s ease, color .2s ease; }
+body #header-component .menu-list__list-item:not([slot=overflow]):hover > .menu-list__link, body #header-component .menu-list__list-item:not([slot=overflow]):focus-within > .menu-list__link, body #header-component .menu-list__list-item[slot=more]:hover .menu-list__link, body #header-component .menu-list__list-item:not([slot=overflow]) > .menu-list__link[aria-expanded=true], body #header-component .menu-list__list-item:not([slot=overflow]) > .menu-list__link.menu-list__link--active, body #header-component .menu-list__list-item:not([slot=overflow]) > .menu-list__link[aria-current=page] { background-color: transparent !important; background-size: calc(100% - 26px) 2px; color: var(--bk-gold, #d9b77e) !important; }
+body #header-component .menu-list__list-item:not([slot=overflow]) + .menu-list__list-item:not([slot=overflow]), body #header-component .menu-list__list-item[slot=more] { background: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) left center / 1px 20px no-repeat; }
+body #header-component .menu-list__link-icon-wrap { width: 28px; height: 28px; }
+body #header-component .menu-list__link-icon { box-sizing: border-box; color: #6b1a1a !important; width: 28px; height: 28px; padding: 4px; border-radius: 50%; background: #fff6e9; box-shadow: 0 0 0 1px rgba(217, 183, 126, .55); transition: transform .28s ease; }
+body #header-component .menu-list__list-item:hover > .menu-list__link .menu-list__link-icon { transform: scale(1.08); }
+body #header-component .menu-list__list-item[slot=overflow] > .menu-list__link { justify-content: flex-start !important; padding: 9px 4px !important; font-size: 14.5px; font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) { body #header-component .menu-list__link, body #header-component .menu-list__link-icon { transition: none !important; } }
+</style>

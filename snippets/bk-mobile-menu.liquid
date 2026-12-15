@@ -283,12 +283,12 @@ document.addEventListener('submit', async (e) => {
     const ev = new Event('cart:update', { bubbles: true });
     ev.detail = { resource: cart, sourceId: 'bk-add', data: { source: 'product-form-component', itemCount: Number(d.get('quantity')) || 1, sections: j.sections } };
     document.dispatchEvent(ev);
-    /* the theme redraws the drawer after the event, so open it once that has settled */
+    /* the theme redraws (or fully replaces) the drawer after the event, so look it up again and open it once settled */
     for (let i = 0; i < 6; i++) {
       await new Promise((x) => setTimeout(x, 200));
-      const dialog = drawer.querySelector('dialog');
+      const now = document.querySelector('cart-drawer-component'), dialog = now && now.querySelector('dialog');
       if (i > 0 && dialog && dialog.open) break;
-      if (dialog && !dialog.open) drawer.open();
+      if (dialog && !dialog.open && now.open) now.open();
     }
   } catch (err) {
     /* never add twice: if it is already in the cart, just show the cart page */

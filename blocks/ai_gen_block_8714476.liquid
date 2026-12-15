@@ -675,7 +675,9 @@
                   <div class="ai-category-products-{{ ai_gen_id }}__image-wrap">
                     {% if product.featured_image %}
                       <img
-                        src="{{ product.featured_image | image_url: width: 700 }}"
+                        src="{{ product.featured_image | image_url: width: 500 }}"
+                        srcset="{{ product.featured_image | image_url: width: 200 }} 200w, {{ product.featured_image | image_url: width: 300 }} 300w, {{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 500 }} 500w, {{ product.featured_image | image_url: width: 700 }} 700w"
+                        sizes="(max-width: 749px) 44vw, 280px"
                         alt="{{ product.featured_image.alt | default: product.title | escape }}"
                         loading="lazy"
                         draggable="false"

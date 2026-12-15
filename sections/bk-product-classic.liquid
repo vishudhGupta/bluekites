@@ -71,8 +71,8 @@
       <p class="bkp-vendor">{{ product.vendor }}</p>
       <h1>{{ product.title }}</h1>
       <p class="bkp-price" aria-live="polite">
-        <b data-price>{{ cur.price | money }}</b>
-        <s data-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s>
+        <b data-price>{{ cur.price | money_without_trailing_zeros }}</b>
+        <s data-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money_without_trailing_zeros }}</s>
         {%- assign off = 0 -%}{%- if cur.compare_at_price > cur.price -%}{%- assign off = cur.compare_at_price | minus: cur.price | times: 100 | divided_by: cur.compare_at_price -%}{%- endif -%}
         <span class="bkp-save" data-save{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>Save {{ off }}%</span>
       </p>
@@ -87,7 +87,7 @@
             <label for="{{ fid }}-v">Options</label>
             <select id="{{ fid }}-v" name="id" data-select>
               {%- for v in product.variants -%}
-                <option value="{{ v.id }}"{% if v.id == cur.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} - {{ v.price | money }}</option>
+                <option value="{{ v.id }}"{% if v.id == cur.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} - {{ v.price | money_without_trailing_zeros }}</option>
               {%- endfor -%}
             </select>
           </div>
@@ -103,7 +103,7 @@
                       <span>{{ val }}
                         {%- unless many -%}
                           {%- for v in product.variants -%}
-                            {%- if v.option1 == val -%}<small>{% if v.available %}{{ v.price | money }}{% else %}Sold out{% endif %}</small>{%- break -%}{%- endif -%}
+                            {%- if v.option1 == val -%}<small>{% if v.available %}{{ v.price | money_without_trailing_zeros }}{% else %}Sold out{% endif %}</small>{%- break -%}{%- endif -%}
                           {%- endfor -%}
                         {%- endunless -%}
                       </span>
@@ -125,6 +125,8 @@
           <button type="submit" name="return_to" value="/checkout" class="bkp-btn bkp-btn--o" data-now{% unless cur.available %} disabled{% endunless %}>Buy now</button>
         </div>
       {%- endform -%}
+
+      <div class="bkp-help" data-help hidden><span>Need help?</span><button type="button" data-wa hidden>WhatsApp</button><a data-call hidden>Call us</a></div>
 
       {%- capture trust -%}
         {%- if product.description contains 'Ships across India' -%}<li><b>Ships across India</b>With a tracking ID</li>{%- endif -%}
@@ -157,13 +159,13 @@
   {%- endif -%}
 
   <div class="bkp-bar" data-bar>
-    <div><b data-price>{{ cur.price | money }}</b>{% unless product.has_only_default_variant %}<small data-title>{{ cur.title }}</small>{% endunless %}</div>
+    <div><b data-price>{{ cur.price | money_without_trailing_zeros }}</b>{% unless product.has_only_default_variant %}<small data-title>{{ cur.title }}</small>{% endunless %}</div>
     <button type="submit" form="{{ fid }}" name="add" class="bkp-btn" data-add{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Add to cart{% else %}Sold out{% endif %}</button>
   </div>
 
   <dialog class="bkp-zoom" data-zoombox aria-label="Photo zoom">
     <button type="button" class="bkp-x" data-close aria-label="Close">&times;</button>
-    <img alt="">
+    <img alt="" width="1800" height="1800">
     {%- if product.media.size > 1 -%}
       <button type="button" class="bkp-nav bkp-nav--p" data-zprev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="bkp-nav bkp-nav--n" data-znext aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -173,7 +175,7 @@
   <script type="application/json" data-variants>[
     {%- for v in product.variants -%}
       {%- assign p = 0 -%}{%- if v.compare_at_price > v.price -%}{%- assign p = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}{%- endif -%}
-      {"id":{{ v.id }},"o":{{ v.options | json }},"t":{{ v.title | json }},"a":{{ v.available }},"p":{{ v.price | money | json }},"w":{% if p > 0 %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"s":{{ p }},"m":{{ v.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}
+      {"id":{{ v.id }},"o":{{ v.options | json }},"t":{{ v.title | json }},"a":{{ v.available }},"p":{{ v.price | money_without_trailing_zeros | json }},"w":{% if p > 0 %}{{ v.compare_at_price | money_without_trailing_zeros | json }}{% else %}null{% endif %},"s":{{ p }},"m":{{ v.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]</script>
 </bk-product>
@@ -202,7 +204,7 @@
 .bkp-count{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--mu)}
 .bkp-hint{grid-column:-2/-1;text-align:center;font-size:12.5px;color:var(--mu)}
 .bkp-vendor{font-size:12.5px;font-weight:600;color:var(--c)}
-.bkp h1{font-size:29px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:2px 0 12px;color:#1f1a1b;overflow-wrap:anywhere;text-align:left}
+.bkp h1,.bkp .bkp-extra h2{font-family:Poppins,var(--font-body--family),sans-serif}.bkp h1{font-size:29px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:2px 0 12px;color:#1f1a1b;overflow-wrap:anywhere;text-align:left}
 .bkp-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.bkp-price b{font-size:30px;line-height:1.2;font-weight:700;color:var(--c)}.bkp-price s{color:#7d7478}
 .bkp-save{background:#e9f5ec;color:#1b6b35;font-weight:600;font-size:12.5px;border-radius:99px;padding:3px 11px}
 .bkp .bkp-note{font-size:12.5px;color:var(--mu);margin:4px 0 18px}
@@ -228,8 +230,8 @@
 .bkp .bkp-rich p{margin:0 0 10px}.bkp .bkp-rich ul{margin:0 0 10px;padding-left:20px;list-style:disc}.bkp-rich li{margin:4px 0}.bkp-rich a{color:var(--c)}
 .bkp-rich table{width:100%;border-collapse:collapse}.bkp-rich :is(th,td){border:0;border-bottom:1px solid #f0e8ea;padding:9px 8px;text-align:left;vertical-align:top;background:none}.bkp-rich th{width:38%;font-weight:600;color:#1f1a1b}
 .bkp-extra{margin-top:44px}.bkp .bkp-extra h2{font-size:22px;font-weight:700;color:var(--c);margin-bottom:16px;text-align:left}.bkp-extra img{display:block;max-width:100%;height:auto;margin:0 auto}.bkp .bkp-extra p{margin:0 0 12px}
-.bkp-bar{display:none}
-.bkp-zoom{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff}.bkp-zoom[open]{display:flex;align-items:center;justify-content:center}.bkp-zoom::backdrop{background:#fff}.bkp-zoom img{max-width:94vw;max-height:92vh;object-fit:contain}
+.bkp-help,.bkp-bar{display:none}
+.bkp-zoom{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff}.bkp-zoom[open]{display:flex;align-items:center;justify-content:center}.bkp-zoom::backdrop{background:#fff}.bkp-zoom img{width:auto;height:auto;max-width:94vw;max-height:92vh;object-fit:contain}
 .bkp .bkp-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:#fff;font-size:26px;line-height:1;color:var(--c);z-index:1}
 @media(min-width:900px){.bkp-thumbs:not(.is-all) .bkp-late{display:none}.bkp-thumbs.is-all .bkp-more{display:none}.bkp-view .bkp-nav{opacity:0}.bkp-view:hover .bkp-nav,.bkp-nav:focus-visible{opacity:1}}
 @media(max-width:1150px) and (min-width:900px){.bkp-buy{grid-template-columns:110px 1fr}.bkp-btn--o{grid-column:1/-1}.bkp-pills{grid-template-columns:1fr 1fr}}
@@ -242,6 +244,9 @@
 .bkp-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -8px 24px -14px rgba(0,0,0,.3);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .bkp-bar>div{min-width:84px;max-width:42%}.bkp-bar b{display:block;font-size:17px;line-height:1.25;color:var(--c)}.bkp-bar small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkp-bar .bkp-btn{flex:1}
 body:has(.bkp-bar){padding-bottom:72px}
+.bkp-help{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mu)}.bkp-help :is(button,a){flex:1;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #ddd3d6;border-radius:11px;background:#fff;color:var(--c);font-weight:600;text-decoration:none;padding:0 8px}
+/* the same two buttons sit under Buy now on phones, so the floating ones are not needed here */
+body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.bkp *{transition:none!important}}
 </style>
@@ -267,16 +272,16 @@ body:has(.bkp-bar){padding-bottom:72px}
         if (t.classList.contains('bkp-late')) strip.classList.add('is-all');
         strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, top: t.offsetTop - (strip.clientHeight - t.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
       };
-      const go = (i, jump) => {
+      const go = (i) => {
         if (!figs.length) return;
         i = (i + figs.length) % figs.length;
         mark(i);
-        stage.scrollTo({ left: i * stage.clientWidth, behavior: jump || calm ? 'auto' : 'smooth' });
+        stage.scrollTo({ left: i * stage.clientWidth, behavior: 'instant' });
       };
-      const goMedia = (id, jump) => { const i = figs.findIndex((f) => f.dataset.media === String(id)); if (i > -1) go(i, jump); };
+      const goMedia = (id) => { const i = figs.findIndex((f) => f.dataset.media === String(id)); if (i > -1) go(i); };
       let wait;
       stage.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { const i = Math.round(stage.scrollLeft / stage.clientWidth); if (i !== at && figs[i]) mark(i); }, 120); }, { passive: true });
-      new ResizeObserver(() => stage.scrollTo({ left: at * stage.clientWidth, behavior: 'auto' })).observe(stage);
+      new ResizeObserver(() => stage.scrollTo({ left: at * stage.clientWidth, behavior: 'instant' })).observe(stage);
       thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
       $('[data-more]')?.addEventListener('click', () => { strip.classList.add('is-all'); go(6); });
       $('[data-prev]')?.addEventListener('click', () => go(at - 1));
@@ -288,7 +293,7 @@ body:has(.bkp-bar){padding-bottom:72px}
       let z = 0;
       const show = (i) => { z = (i + imgs.length) % imgs.length; big.src = imgs[z].dataset.zoom; big.alt = imgs[z].alt; };
       imgs.forEach((im, i) => im.addEventListener('click', () => { show(i); box.showModal(); }));
-      const shut = () => { box.close(); go(figs.indexOf(imgs[z].closest('figure')), true); };
+      const shut = () => { box.close(); go(figs.indexOf(imgs[z].closest('figure'))); };
       box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-close]')) shut(); });
       box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(z + 1); if (e.key === 'ArrowLeft') show(z - 1); });
       $('[data-zprev]')?.addEventListener('click', () => show(z - 1));
@@ -300,6 +305,15 @@ body:has(.bkp-bar){padding-bottom:72px}
       $('[data-plus]').addEventListener('click', () => setQ(+q.value + 1));
       q.addEventListener('change', () => setQ(q.value));
       setQ(q.value);
+      /* WhatsApp and Call: reuse the store's own floating buttons once their apps have loaded */
+      let tries = 0;
+      const help = setInterval(() => {
+        const wa = document.querySelector('.whatsapp-floating-button'), call = document.querySelector('a.linkmate-btn--floating[href^="tel:"]');
+        if (wa && $('[data-wa]').hidden) { $('[data-wa]').hidden = false; $('[data-wa]').onclick = () => wa.click(); document.body.classList.add('bkp-wa'); }
+        if (call && $('[data-call]').hidden) { $('[data-call]').hidden = false; $('[data-call]').href = call.href; document.body.classList.add('bkp-call'); }
+        if (wa || call) $('[data-help]').hidden = false;
+        if ((wa && call) || ++tries > 30) clearInterval(help);
+      }, 500);
       /* options */
       const sel = $('[data-select]');
       if (!sel) return;
@@ -323,7 +337,7 @@ body:has(.bkp-bar){padding-bottom:72px}
         $$('[data-title]').forEach((e) => { e.textContent = cur.t; });
         $$('[data-add]').forEach((b) => { b.disabled = !cur.a; b.textContent = cur.a ? 'Add to cart' : 'Sold out'; });
         $('[data-now]').disabled = !cur.a;
-        if (cur.m) goMedia(cur.m, !user);
+        if (cur.m) goMedia(cur.m);
         if (user) { const u = new URL(location.href); u.searchParams.set('variant', cur.id); history.replaceState(history.state, '', u); }
       };
       radios.forEach((r) => r.addEventListener('change', () => {

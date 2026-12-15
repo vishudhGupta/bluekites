@@ -215,3 +215,14 @@ body [style*="--bkc-accent"] { --bkc-accent: #6d1228 !important; }
   a.linkmate-btn--floating.linkmate-btn--bottom-right{right:20px!important;left:auto!important;bottom:calc(75px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
 }
 </style>
+<style>
+/* Home hero on phones: box follows the 1000x700 mobile banners, so nothing is cut off; dots sit below the picture */
+@media screen and (max-width:749px){
+  main [class^="ai-hero-slider-"][data-autoplay]{width:100vw;max-width:none;height:calc(70vw + 30px);aspect-ratio:auto;margin:-20px 0 -6px calc(50% - 50vw);border-radius:0;background:none;flex:none}
+  main [class^="ai-hero-slider-"][data-autoplay] [data-slide]{inset:0 0 30px}
+  main [class^="ai-hero-slider-"][data-autoplay] [class$="__controls"]{bottom:3px;padding:0;background:none;backdrop-filter:none;color:#6d1228}
+  main [class^="ai-hero-slider-"][data-autoplay] [class$="__toggle"]{color:#6d1228}
+  main [class^="ai-hero-slider-"][data-autoplay] [class$="__dot"]::before{background:#d9b9c1}
+  main [class^="ai-hero-slider-"][data-autoplay] [class$="__dot"][aria-current="true"]::before{background:#6d1228}
+}
+</style>

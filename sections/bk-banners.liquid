@@ -1,0 +1,164 @@
+{%- comment -%} Bluekites banner row. Headings may use [price] (lowest price) and [off] (biggest discount %) of the chosen price product. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="bk-ban bk-ban--{{ section.settings.look }}" style="--mt:{{ section.settings.mt }}px;--mb:{{ section.settings.mb }}px" aria-label="{{ section.settings.title | escape }}">
+  {%- if section.settings.title != blank -%}<h2 class="bk-ban__title">{{ section.settings.title | escape }}</h2>{%- endif -%}
+  <div class="bk-ban__track" role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign s = block.settings
+        assign pp = s.price_product
+        assign price = ''
+        assign off = 0
+        if pp
+          assign low = 0
+          for v in pp.variants
+            if v.available and v.price > 0
+              if low == 0 or v.price < low
+                assign low = v.price
+              endif
+              if v.compare_at_price > v.price
+                assign o = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price
+                if o > off
+                  assign off = o
+                endif
+              endif
+            endif
+          endfor
+          if low > 0
+            assign price = low | money_without_trailing_zeros | replace: 'Rs. ', '₹'
+          endif
+        endif
+        assign head = s.heading | escape | replace: '[price]', price | replace: '[off]', off
+        assign sub = s.sub | escape | replace: '[price]', price | replace: '[off]', off
+        assign show = true
+        if s.heading contains '[price]' and price == ''
+          assign show = false
+        endif
+        if s.heading contains '[off]' and off == 0
+          assign show = false
+        endif
+        if s.sub contains '[off]' and off == 0
+          assign sub = ''
+        endif
+      -%}
+      {%- if show -%}
+      <div class="bk-ban__card{% if s.light_text %} bk-ban__card--light{% endif %}{% if s.blend %} bk-ban__card--blend{% endif %}" role="listitem" style="--c:{{ s.accent }};--ct:{{ s.accent_text }};--a:{{ s.bg1 }};--b:{{ s.bg2 }};--l:{{ s.ledge }};--ab:{{ s.art_bottom }}cqw;--gap:{{ s.gap }}cqw" {{ block.shopify_attributes }}>
+        <div class="bk-ban__art">
+          {%- for i in (1..3) -%}
+            {%- assign ki = 'image_' | append: i -%}{%- assign kp = 'product_' | append: i -%}{%- assign kh = 'height_' | append: i -%}{%- assign kt = 'tag_' | append: i -%}
+            {%- assign im = s[ki] -%}{%- assign pr = s[kp] -%}
+            {%- if im -%}
+              <{% if pr %}a href="{{ pr.url }}"{% else %}span{% endif %} class="bk-ban__item">
+                {%- if s[kt] and pr and pr.price_min > 0 -%}
+                  <span class="bk-ban__tag">{{ pr.price_min | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+                {%- endif -%}
+                <img src="{{ im | image_url: width: 700 }}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{% if pr %}{{ pr.title | escape }}{% endif %}" style="height:{{ s[kh] }}cqw">
+              </{% if pr %}a{% else %}span{% endif %}>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <div class="bk-ban__text">
+          {%- if s.eyebrow != blank -%}<span class="bk-ban__eyebrow">{{ s.eyebrow | escape }}</span>{%- endif -%}
+          <span class="bk-ban__head">{{ head }}</span>
+          {%- if sub != blank -%}<span class="bk-ban__sub">{{ sub }}</span>{%- endif -%}
+          <a class="bk-ban__btn" href="{{ s.link | default: '#' }}" aria-label="{{ s.button | escape }}: {{ s.eyebrow | escape }}">{{ s.button | escape }}</a>
+        </div>
+      </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+.bk-ban{padding:var(--mt) 0 var(--mb);font-family:inherit;overflow:hidden}
+.bk-ban *{box-sizing:border-box}
+.bk-ban .bk-ban__title{margin:0 0 16px;padding:0 40px;font-size:24px;line-height:1.25;font-weight:700;color:#6d1228;text-align:left}
+.bk-ban__track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:40px;padding:0 40px 8px;scrollbar-width:none}
+.bk-ban__track::-webkit-scrollbar{display:none}
+.bk-ban__card{position:relative;isolation:isolate;flex:0 0 clamp(430px,38.5vw,640px);scroll-snap-align:start;container-type:inline-size;border-radius:22px;overflow:hidden;color:#1c1014;aspect-ratio:540/240;background:radial-gradient(60cqw 34cqw at 0 0,var(--a),transparent 70%),var(--b)}
+.bk-ban--offer .bk-ban__card{background:radial-gradient(330px 200px at 0 0,var(--a),transparent 75%),var(--b)}
+.bk-ban--brand .bk-ban__card{aspect-ratio:540/284;background:linear-gradient(var(--l),var(--l)) bottom/100% 17% no-repeat,linear-gradient(112deg,transparent 48%,rgba(255,255,255,.2) 51%,rgba(255,255,255,.2) 55%,transparent 58%,transparent 61%,rgba(255,255,255,.16) 64%,rgba(255,255,255,.16) 69%,transparent 72%),linear-gradient(105deg,var(--a),var(--b))}
+.bk-ban__card--light{color:#fff}
+.bk-ban__art{position:absolute;right:2.5cqw;bottom:var(--ab);display:flex;align-items:flex-end;gap:var(--gap)}
+.bk-ban__item{position:relative;display:block;flex:none;line-height:0;text-decoration:none}
+.bk-ban__item img{display:block;width:auto;max-width:none;object-fit:contain;border-radius:0}
+.bk-ban__card--blend .bk-ban__item img{mix-blend-mode:multiply}
+.bk-ban--brand .bk-ban__card:not(.bk-ban__card--blend) .bk-ban__item img{filter:drop-shadow(0 4px 5px rgba(40,15,5,.32))}
+.bk-ban__tag{position:absolute;z-index:1;left:50%;bottom:calc(100% + 2cqw);transform:translateX(-50%);padding:.5cqw 1.7cqw;border-radius:1.2cqw;background:#fff;color:#1c1014;font-size:2.5cqw;line-height:1.5;font-weight:600;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.bk-ban__text{position:absolute;left:5.6cqw;top:0;bottom:0;width:44cqw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
+.bk-ban__eyebrow{font-size:2.75cqw;line-height:1.4;font-weight:600;color:var(--c);margin-bottom:1cqw}
+.bk-ban__head{font-size:6.2cqw;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.bk-ban__sub{margin-top:1.4cqw;font-size:2.6cqw;line-height:1.4;opacity:.78}
+.bk-ban__btn{margin-top:3cqw;padding:1.5cqw 3.2cqw;border-radius:1.5cqw;background:var(--c);color:var(--ct);font-size:2.7cqw;line-height:1.5;font-weight:600;text-decoration:none;pointer-events:auto}
+.bk-ban__btn::after{content:"";position:absolute;inset:0 52cqw 0 -5.6cqw}
+.bk-ban__btn:hover{color:var(--ct);filter:brightness(1.12)}
+.bk-ban__btn:focus-visible,.bk-ban__item:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bk-ban--brand .bk-ban__text{bottom:6%}
+.bk-ban--brand .bk-ban__eyebrow{order:0;background:#fff;color:#1c1014;border-radius:2cqw;padding:1.3cqw 2.6cqw;font-size:3.1cqw;font-weight:700;margin-bottom:2.4cqw}
+.bk-ban--brand .bk-ban__sub{order:1;margin:0 0 .6cqw;font-size:3cqw;opacity:1}
+.bk-ban--brand .bk-ban__head{order:2;font-size:5.6cqw;font-weight:700}
+.bk-ban--brand .bk-ban__btn{order:3}
+@media screen and (max-width:749px){
+  .bk-ban .bk-ban__title{font-size:19px;padding:0 12px;margin-bottom:12px}
+  .bk-ban__track{gap:10px;padding:0 12px 6px;scroll-padding-inline:12px}
+  .bk-ban__card{flex-basis:calc(100vw - 46px);border-radius:16px;aspect-ratio:540/262}
+  .bk-ban--offer .bk-ban__card{background:radial-gradient(190px 110px at 0 0,var(--a),transparent 80%),var(--b)}
+  .bk-ban--brand .bk-ban__card{aspect-ratio:540/310}
+  .bk-ban__eyebrow{font-size:3.5cqw}.bk-ban__head{font-size:6.8cqw}.bk-ban__sub{font-size:3.3cqw}
+  .bk-ban__btn{font-size:3.6cqw;padding:2cqw 4cqw;border-radius:2cqw}
+  .bk-ban--brand .bk-ban__eyebrow{font-size:3.6cqw}.bk-ban--brand .bk-ban__sub{font-size:3.4cqw}.bk-ban--brand .bk-ban__head{font-size:6cqw}
+  .bk-ban__tag{font-size:3.2cqw}
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bluekites banners",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Offers for you" },
+    { "type": "select", "id": "look", "label": "Look", "default": "offer", "options": [ { "value": "offer", "label": "Offers (light)" }, { "value": "brand", "label": "Brands (scene)" } ] },
+    { "type": "range", "id": "mt", "label": "Space above", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "mb", "label": "Space below", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Small label or brand name" },
+        { "type": "text", "id": "heading", "label": "Heading", "info": "[price] = lowest price, [off] = biggest discount of the price product", "default": "From [price]" },
+        { "type": "text", "id": "sub", "label": "Small text" },
+        { "type": "product", "id": "price_product", "label": "Price product" },
+        { "type": "text", "id": "button", "label": "Button text", "default": "Shop now" },
+        { "type": "text", "id": "link", "label": "Button link", "info": "Example: /collections/hand-sanitizer" },
+        { "type": "header", "content": "Photos" },
+        { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
+        { "type": "product", "id": "product_1", "label": "Product 1" },
+        { "type": "range", "id": "height_1", "label": "Size 1", "min": 8, "max": 42, "step": 1, "default": 30 },
+        { "type": "checkbox", "id": "tag_1", "label": "Show price 1", "default": false },
+        { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
+        { "type": "product", "id": "product_2", "label": "Product 2" },
+        { "type": "range", "id": "height_2", "label": "Size 2", "min": 8, "max": 42, "step": 1, "default": 30 },
+        { "type": "checkbox", "id": "tag_2", "label": "Show price 2", "default": false },
+        { "type": "image_picker", "id": "image_3", "label": "Photo 3" },
+        { "type": "product", "id": "product_3", "label": "Product 3" },
+        { "type": "range", "id": "height_3", "label": "Size 3", "min": 8, "max": 42, "step": 1, "default": 30 },
+        { "type": "checkbox", "id": "tag_3", "label": "Show price 3", "default": false },
+        { "type": "range", "id": "gap", "label": "Gap between photos", "min": 0, "max": 8, "step": 0.5, "default": 1 },
+        { "type": "range", "id": "art_bottom", "label": "Photo height from bottom", "min": 0, "max": 20, "step": 1, "default": 4 },
+        { "type": "checkbox", "id": "blend", "label": "Hide white photo background", "default": false },
+        { "type": "header", "content": "Colours" },
+        { "type": "color", "id": "accent", "label": "Button", "default": "#6d1228" },
+        { "type": "color", "id": "accent_text", "label": "Button text", "default": "#ffffff" },
+        { "type": "color", "id": "bg1", "label": "Background 1", "default": "#f1c9d2" },
+        { "type": "color", "id": "bg2", "label": "Background 2", "default": "#f5f5f5" },
+        { "type": "color", "id": "ledge", "label": "Shelf (brands)", "default": "#c58a4f" },
+        { "type": "checkbox", "id": "light_text", "label": "White text", "default": false }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Bluekites banners", "blocks": [ { "type": "banner" } ] } ]
+}
+{% endschema %}

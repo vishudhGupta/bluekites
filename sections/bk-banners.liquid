@@ -50,7 +50,7 @@
             {%- if im -%}
               <{% if pr %}a href="{{ pr.url }}"{% else %}span{% endif %} class="bk-ban__item">
                 {%- if s[kt] and pr and pr.price_min > 0 -%}
-                  <span class="bk-ban__tag">{{ pr.price_min | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+                  <span class="bk-ban__tag">{% if pr.price_varies %}From {% endif %}{{ pr.price_min | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
                 {%- endif -%}
                 <img src="{{ im | image_url: width: 700 }}" width="{{ im.width }}" height="{{ im.height }}" loading="lazy" alt="{% if pr %}{{ pr.title | escape }}{% endif %}" style="height:{{ s[kh] }}cqw">
               </{% if pr %}a{% else %}span{% endif %}>

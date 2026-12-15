@@ -237,3 +237,65 @@ main :is(.fp__title, .fp__subtitle, [class^="ai-category-products-"][class$="__h
   #header-component .header-logo__image-container .header-logo__image{width:100%;height:100%;max-height:none;opacity:0}
 }
 </style>
+<style>
+/* Bluekites: cart drawer and cart page */
+:is(.cart-drawer__dialog,.cart-page){--bk-line:#efe3e6}
+.cart-drawer__dialog .cart-drawer__heading,.cart-page .cart-page__title h1{font-family:var(--font-body--family);font-size:22px;font-weight:700;letter-spacing:0;color:#1c1014}
+.cart-page .cart-page__title h1{font-size:26px}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__media-container{aspect-ratio:1;background:#fff;border:1px solid var(--bk-line);border-radius:12px}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__media-container img{width:100%;height:100%;object-fit:contain}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__table .cart-items__title{font-size:15px;line-height:1.35;font-weight:600}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__variants-wrapper,:is(.cart-drawer__dialog,.cart-page) .cart-items__unit-price-wrapper{font-size:13px;opacity:.8}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__table .cart-items__price{font-weight:700;color:#6d1228!important}
+:is(.cart-drawer__dialog,.cart-page) .quantity-selector{height:40px;border:1px solid #dcc6cc;border-radius:20px}
+:is(.cart-drawer__dialog,.cart-page) .cart-items__table-row{border-color:var(--bk-line)}
+:is(.cart-drawer__dialog,.cart-page) .cart__ctas .cart__checkout-button{height:54px;border:0!important;border-radius:14px;background:#6d1228;color:#fff;font-size:16px;font-weight:600;box-shadow:0 6px 16px rgba(109,18,40,.22)}
+:is(.cart-drawer__dialog,.cart-page) .cart__ctas .cart__checkout-button:hover{background:#4a0e1c;color:#fff}
+:is(.cart-drawer__dialog,.cart-page) .cart__checkout-button .button-text{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.bk-cart-save{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-radius:10px;background:#e8f6ee;color:#12643a;font-size:14px}
+.bk-cart-save--none{display:none}
+.bk-cart-note{margin:2px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#6b5a5f}
+.bk-cart-note a{color:#6d1228;font-weight:600;white-space:nowrap}
+.cart-drawer__dialog .bk-cart-help{display:none}
+.cart-page .cart-summary__inner{border:1px solid var(--bk-line);border-radius:18px;padding:20px;background:#fffafb}
+</style>
+{%- if request.page_type == 'cart' -%}
+<style>@media screen and (max-width:749px){a.linkmate-btn--floating,inbox-online-store-chat,shopify-chat,#ShopifyChat{display:none!important}}</style>
+{%- endif -%}
+<script>
+/* Bluekites: every "Add to cart" opens the cart drawer instead of loading the cart page ("Buy now" still goes to checkout) */
+document.addEventListener('submit', async (e) => {
+  const f = e.target, b = e.submitter, drawer = document.querySelector('cart-drawer-component');
+  if (e.defaultPrevented || !(f instanceof HTMLFormElement) || !/\/cart\/add/.test(f.getAttribute('action') || '') || f.closest('product-form-component') || (b && b.name === 'return_to') || !drawer || !drawer.open || !customElements.get('cart-drawer-component')) return;
+  e.preventDefault();
+  if (f.dataset.bkBusy) return;
+  f.dataset.bkBusy = '1';
+  let added = false;
+  if (b) { b.style.opacity = '.6'; b.setAttribute('aria-busy', 'true'); }
+  try {
+    const d = new FormData(f), ids = [...document.querySelectorAll('cart-items-component')].map((x) => x.dataset.sectionId).filter(Boolean);
+    d.append('sections', [...new Set(ids)].join(','));
+    const r = await fetch('/cart/add.js', { method: 'POST', body: d, headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+    const j = await r.json();
+    if (!r.ok || j.status) throw new Error(j.description || j.message || 'add failed');
+    added = true;
+    const cart = await fetch('/cart.js').then((x) => x.json());
+    const ev = new Event('cart:update', { bubbles: true });
+    ev.detail = { resource: cart, sourceId: 'bk-add', data: { source: 'product-form-component', itemCount: Number(d.get('quantity')) || 1, sections: j.sections } };
+    document.dispatchEvent(ev);
+    /* the theme redraws the drawer after the event, so open it once that has settled */
+    for (let i = 0; i < 6; i++) {
+      await new Promise((x) => setTimeout(x, 200));
+      const dialog = drawer.querySelector('dialog');
+      if (i > 0 && dialog && dialog.open) break;
+      if (dialog && !dialog.open) drawer.open();
+    }
+  } catch (err) {
+    /* never add twice: if it is already in the cart, just show the cart page */
+    if (added) location.href = '/cart'; else HTMLFormElement.prototype.submit.call(f);
+  } finally {
+    delete f.dataset.bkBusy;
+    if (b) { b.style.opacity = ''; b.removeAttribute('aria-busy'); }
+  }
+});
+</script>

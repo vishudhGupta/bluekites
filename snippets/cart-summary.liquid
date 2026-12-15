@@ -121,7 +121,7 @@
             {% endif %}
           >
             <summary class="cart-discount__summary">
-              <span class="cart-discount__label cart-primary-typography">{{ 'content.discount' | t }}</span>
+              <span class="cart-discount__label cart-primary-typography">Have a coupon code?</span>
 
               <span class="cart-totals__icon">
                 {{- 'icon-plus.svg' | inline_asset_content -}}
@@ -227,6 +227,18 @@
     endif
   -%}
 
+  {%- liquid
+    assign bk_saved = 0
+    for item in cart.items
+      if item.variant.compare_at_price > item.original_price
+        assign bk_line = item.variant.compare_at_price | minus: item.original_price | times: item.quantity
+        assign bk_saved = bk_saved | plus: bk_line
+      endif
+    endfor
+    assign bk_saved = bk_saved | plus: cart.total_discount
+  -%}
+  <div class="bk-cart-save{% if bk_saved <= 0 %} bk-cart-save--none{% endif %}"><span>You save</span><strong>{{ bk_saved | money }}</strong></div>
+
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
     <span
       class="cart-totals__item cart-totals__total"
@@ -252,7 +264,7 @@
       </span>
     {% endif %}
     <div class="cart-totals__item cart-totals__tax-note cart-primary-typography">
-      {% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}
+      {% if cart.taxes_included %}{% render 'tax-info', has_discounts_enabled: settings.show_add_discount_code %}{% else %}GST and shipping are added at checkout.{% endif %}
     </div>
   </div>
 </div>
@@ -269,9 +281,10 @@
     form="cart-form"
   >
     <span class="button-text">
-      {{ 'content.checkout' | t }}
+      <svg class="bk-cart-lock" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Secure checkout
     </span>
   </button>
+  <p class="bk-cart-note">Pay by UPI, card or wallet <span class="bk-cart-help">· Need help? <a href="tel:+917490013057">Call +91 74900 13057</a></span></p>
 
   {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
     <div

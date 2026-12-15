@@ -1,0 +1,344 @@
+{%- comment -%} Bluekites product page: Classic gallery. Used by templates/product.bk-classic.json {%- endcomment -%}
+{%- liquid
+  assign cur = product.selected_or_first_available_variant
+  assign first_media = cur.featured_media | default: product.featured_media
+  assign many = false
+  if product.options.size > 1
+    assign many = true
+  endif
+  assign crumb = collection
+  if crumb == blank
+    for c in product.collections
+      if c.handle != 'frontpage' and c.handle != 'all'
+        assign crumb = c
+        break
+      endif
+    endfor
+  endif
+  assign parts = product.description | split: '<h3>From the manufacturer</h3>'
+  assign chunks = parts[0] | split: '<h3>'
+  assign extra = parts[1]
+-%}
+<bk-product class="bkp" data-section="{{ section.id }}">
+  <nav class="bkp-crumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span>/</span>
+    {%- if crumb != blank %}<a href="{{ crumb.url }}">{{ crumb.title }}</a><span>/</span>{% endif -%}
+    <em>{{ product.title }}</em>
+  </nav>
+
+  <div class="bkp-grid">
+    <div class="bkp-gal{% if product.media.size < 2 %} bkp-gal--one{% endif %}" role="group" aria-label="Product photos">
+      {%- if product.media.size > 1 -%}
+        <div class="bkp-thumbs" data-thumbs>
+          {%- for m in product.media -%}
+            <button type="button" data-thumb="{{ m.id }}" aria-label="Show photo {{ forloop.index }}"{% if m.id == first_media.id %} aria-current="true"{% endif %}{% if forloop.index > 6 %} class="bkp-late"{% endif %}>
+              <img src="{{ m.preview_image | image_url: width: 180 }}" alt="" width="78" height="78" loading="lazy">
+            </button>
+          {%- endfor -%}
+          {%- if product.media.size > 6 -%}
+            <button type="button" class="bkp-more" data-more aria-label="Show all {{ product.media.size }} photos">+{{ product.media.size | minus: 6 }}</button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="bkp-view">
+        <div class="bkp-stage" data-stage tabindex="0" aria-label="Photos, swipe to see more">
+          {%- for m in product.media -%}
+            <figure data-media="{{ m.id }}">
+              {%- if m.media_type == 'image' -%}
+                {%- assign alt = m.alt | default: product.title | escape -%}
+                <img
+                  src="{{ m | image_url: width: 900 }}"
+                  srcset="{{ m | image_url: width: 480 }} 480w, {{ m | image_url: width: 900 }} 900w, {{ m | image_url: width: 1400 }} 1400w"
+                  sizes="(min-width: 900px) 560px, 100vw" alt="{{ alt }}" width="{{ m.width }}" height="{{ m.height }}"
+                  data-zoom="{{ m | image_url: width: 1800 }}"
+                  {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              {%- else -%}
+                {{ m | media_tag }}
+              {%- endif -%}
+            </figure>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <button type="button" class="bkp-nav bkp-nav--p" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="bkp-nav bkp-nav--n" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        {%- endif -%}
+        <span class="bkp-count"><span data-count>1</span> / {{ product.media.size }}</span>
+      </div>
+      <p class="bkp-hint">Click the photo to zoom</p>
+    </div>
+
+    <div class="bkp-info">
+      <p class="bkp-vendor">{{ product.vendor }}</p>
+      <h1>{{ product.title }}</h1>
+      <p class="bkp-price" aria-live="polite">
+        <b data-price>{{ cur.price | money }}</b>
+        <s data-was{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s>
+        {%- assign off = 0 -%}{%- if cur.compare_at_price > cur.price -%}{%- assign off = cur.compare_at_price | minus: cur.price | times: 100 | divided_by: cur.compare_at_price -%}{%- endif -%}
+        <span class="bkp-save" data-save{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>Save {{ off }}%</span>
+      </p>
+      <p class="bkp-note">Shipping is calculated at checkout</p>
+
+      {%- assign fid = 'bkp-form-' | append: section.id -%}
+      {%- form 'product', product, id: fid, class: 'bkp-form' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ cur.id }}">
+        {%- else -%}
+          <div class="bkp-native" data-native>
+            <label for="{{ fid }}-v">Options</label>
+            <select id="{{ fid }}-v" name="id" data-select>
+              {%- for v in product.variants -%}
+                <option value="{{ v.id }}"{% if v.id == cur.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }} - {{ v.price | money }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+          <div class="bkp-opts" data-opts hidden>
+            {%- for o in product.options_with_values -%}
+              {%- assign oi = forloop.index0 -%}
+              <fieldset>
+                <legend>{% if o.name == 'Title' %}Options{% else %}{{ o.name }}{% endif %}: <span data-chosen="{{ oi }}">{{ cur.options[oi] }}</span></legend>
+                <div class="bkp-pills{% if many %} bkp-pills--small{% endif %}">
+                  {%- for val in o.values -%}
+                    <label class="bkp-pill">
+                      <input type="radio" name="bkp-opt-{{ oi }}" form="bkp-none" value="{{ val | escape }}" data-opt="{{ oi }}"{% if cur.options[oi] == val %} checked{% endif %}>
+                      <span>{{ val }}
+                        {%- unless many -%}
+                          {%- for v in product.variants -%}
+                            {%- if v.option1 == val -%}<small>{% if v.available %}{{ v.price | money }}{% else %}Sold out{% endif %}</small>{%- break -%}{%- endif -%}
+                          {%- endfor -%}
+                        {%- endunless -%}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="bkp-buy">
+          <div class="bkp-qty">
+            <button type="button" data-minus aria-label="Decrease quantity">&minus;</button>
+            <input type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="Quantity" data-qty>
+            <button type="button" data-plus aria-label="Increase quantity">+</button>
+          </div>
+          <button type="submit" name="add" class="bkp-btn" data-add{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Add to cart{% else %}Sold out{% endif %}</button>
+          <button type="submit" name="return_to" value="/checkout" class="bkp-btn bkp-btn--o" data-now{% unless cur.available %} disabled{% endunless %}>Buy now</button>
+        </div>
+      {%- endform -%}
+
+      {%- capture trust -%}
+        {%- if product.description contains 'Ships across India' -%}<li><b>Ships across India</b>With a tracking ID</li>{%- endif -%}
+        {%- if product.description contains 'packed sealed' -%}<li><b>Packed sealed</b>To stop leaks on the way</li>{%- endif -%}
+        {%- if product.description contains 'Made in India' -%}<li><b>Made in India</b>See the specifications</li>{%- endif -%}
+        {%- if product.description contains 'within 48 hours of delivery' -%}<li><b>Arrived damaged?</b>Tell us within 48 hours</li>{%- endif -%}
+      {%- endcapture -%}
+      {%- if trust != blank -%}<ul class="bkp-trust">{{ trust }}</ul>{%- endif -%}
+
+      <div class="bkp-acc">
+        {%- for ch in chunks -%}
+          {%- if ch contains '</h3>' -%}
+            {%- assign bits = ch | split: '</h3>' -%}
+            {%- assign head = bits[0] | strip_html | strip -%}
+            {%- assign body = ch | remove_first: bits[0] | remove_first: '</h3>' -%}
+            <details><summary>{{ head }}</summary><div class="bkp-rich">{{ body }}</div></details>
+          {%- else -%}
+            {%- assign plain = ch | strip_html | strip -%}
+            {%- if plain != blank or ch contains '<img' -%}
+              <details open><summary>Description</summary><div class="bkp-rich">{{ ch }}</div></details>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if extra != blank -%}
+    <div class="bkp-extra"><h2>From the manufacturer</h2><div class="bkp-rich">{{ extra }}</div></div>
+  {%- endif -%}
+
+  <div class="bkp-bar" data-bar>
+    <div><b data-price>{{ cur.price | money }}</b>{% unless product.has_only_default_variant %}<small data-title>{{ cur.title }}</small>{% endunless %}</div>
+    <button type="submit" form="{{ fid }}" name="add" class="bkp-btn" data-add{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Add to cart{% else %}Sold out{% endif %}</button>
+  </div>
+
+  <dialog class="bkp-zoom" data-zoombox aria-label="Photo zoom">
+    <button type="button" class="bkp-x" data-close aria-label="Close">&times;</button>
+    <img alt="">
+    {%- if product.media.size > 1 -%}
+      <button type="button" class="bkp-nav bkp-nav--p" data-zprev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="bkp-nav bkp-nav--n" data-znext aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    {%- endif -%}
+  </dialog>
+
+  <script type="application/json" data-variants>[
+    {%- for v in product.variants -%}
+      {%- assign p = 0 -%}{%- if v.compare_at_price > v.price -%}{%- assign p = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}{%- endif -%}
+      {"id":{{ v.id }},"o":{{ v.options | json }},"t":{{ v.title | json }},"a":{{ v.available }},"p":{{ v.price | money | json }},"w":{% if p > 0 %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},"s":{{ p }},"m":{{ v.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]</script>
+</bk-product>
+
+<style>
+.bkp{--c:#6d1228;--d:#4a0e1c;--ln:#e6dde0;--mu:#6a6063;display:block;max-width:1300px;margin:0 auto;padding:22px 30px 40px;color:#1f1a1b;font-size:14px;line-height:1.55}
+.bkp *{box-sizing:border-box}.bkp [hidden]{display:none!important}
+.bkp p,.bkp h1,.bkp h2,.bkp ul,.bkp figure,.bkp fieldset{margin:0;padding:0;border:0}
+.bkp button{font:inherit;color:inherit;cursor:pointer}
+.bkp :is(button,a,summary,input,select,.bkp-stage):focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bkp-crumb{display:flex;flex-wrap:wrap;gap:7px;font-size:12.5px;color:var(--mu);margin-bottom:16px}.bkp-crumb a{color:inherit;text-decoration:none}.bkp-crumb a:hover{color:var(--c);text-decoration:underline}.bkp-crumb em{font-style:normal;color:#1f1a1b}
+.bkp-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:38px;align-items:start}
+.bkp-gal{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px 16px;position:sticky;top:calc(var(--header-height,90px) + 16px)}
+.bkp-gal--one{grid-template-columns:minmax(0,1fr)}
+.bkp-thumbs{display:flex;flex-direction:column;gap:10px;max-height:min(606px,calc(100vh - 170px));overflow-y:auto;scrollbar-width:none;position:relative}.bkp-thumbs::-webkit-scrollbar,.bkp-stage::-webkit-scrollbar{display:none}
+.bkp-thumbs button{flex:none;width:78px;height:78px;padding:6px;border:1px solid var(--ln);border-radius:10px;background:#f5f8fa;overflow:hidden}
+.bkp-thumbs button:hover{border-color:#b98c98}.bkp-thumbs button[aria-current]{border:2px solid var(--c);padding:5px}
+.bkp-thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.bkp-thumbs .bkp-more{font-weight:600;color:var(--c)}
+.bkp-view{position:relative;min-width:0}
+.bkp-stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #e8eef1;border-radius:14px;background:#f5f8fa;height:min(606px,calc(100vh - 170px));min-height:420px}
+.bkp-stage figure{flex:0 0 100%;min-width:0;height:100%;padding:26px;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.bkp-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;cursor:zoom-in}
+.bkp-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .2s}
+.bkp-nav svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.bkp-nav--p{left:12px}.bkp-nav--n{right:12px}
+.bkp-count{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--mu)}
+.bkp-hint{grid-column:-2/-1;text-align:center;font-size:12.5px;color:var(--mu)}
+.bkp-vendor{font-size:12.5px;font-weight:600;color:var(--c)}
+.bkp h1{font-size:29px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:2px 0 12px;color:#1f1a1b;overflow-wrap:anywhere;text-align:left}
+.bkp-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.bkp-price b{font-size:30px;line-height:1.2;font-weight:700;color:var(--c)}.bkp-price s{color:#7d7478}
+.bkp-save{background:#e9f5ec;color:#1b6b35;font-weight:600;font-size:12.5px;border-radius:99px;padding:3px 11px}
+.bkp .bkp-note{font-size:12.5px;color:var(--mu);margin:4px 0 18px}
+.bkp .bkp-native{margin-bottom:18px;display:grid;gap:6px}.bkp-native select{height:48px;border:1px solid #ddd3d6;border-radius:11px;padding:0 12px;font:inherit;background:#fff}
+.bkp .bkp-opts fieldset{margin-bottom:18px;min-width:0}.bkp legend{font-weight:600;margin-bottom:9px;padding:0}.bkp legend span{font-weight:400;color:var(--mu)}
+.bkp-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.bkp-pills--small{display:flex;flex-wrap:wrap}
+.bkp-pill{position:relative;display:flex;cursor:pointer;margin:0}.bkp-pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bkp-pill span{flex:1;border:1px solid #ddd3d6;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:500;line-height:1.35;background:#fff;overflow-wrap:anywhere}
+.bkp-pill small{display:block;color:var(--mu);font-size:12px;font-weight:400;margin-top:2px}
+.bkp-pill:hover span{border-color:#b98c98}.bkp-pill input:checked+span{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);background:#fbf3f5}.bkp-pill input:checked+span small{color:var(--c)}
+.bkp-pill input:focus-visible+span{outline:2px solid var(--c);outline-offset:2px}
+.bkp-pill.is-out span{color:#81777a;border-style:dashed}.bkp-pill.is-out small{color:#81777a}
+.bkp-buy{display:grid;grid-template-columns:122px 1fr 1fr;gap:10px}
+.bkp-qty{display:flex;border:1px solid #ddd3d6;border-radius:11px;height:50px;overflow:hidden}.bkp-qty button{width:38px;border:0;background:none;font-size:18px;padding:0}.bkp-qty button:hover{background:#fbf3f5}.bkp-qty button:disabled{opacity:.35;cursor:default}
+.bkp .bkp-qty input{flex:1;min-width:0;border:0;text-align:center;font:inherit;font-size:16px;background:none;box-shadow:none;-moz-appearance:textfield;padding:0}.bkp-qty input::-webkit-inner-spin-button,.bkp-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bkp .bkp-btn{height:50px;border-radius:11px;border:1.5px solid var(--c);background:var(--c);color:#fff;font-weight:600;font-size:15px;padding:0 10px;transition:background .2s}.bkp .bkp-btn:hover{background:var(--d);border-color:var(--d)}
+.bkp .bkp-btn--o{background:#fff;color:var(--c)}.bkp .bkp-btn--o:hover{background:#fbf3f5;border-color:var(--c)}.bkp .bkp-btn:disabled{background:#eee8ea;border-color:#eee8ea;color:#7d7478;cursor:not-allowed}
+.bkp .bkp-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:18px 0;list-style:none}.bkp-trust li{background:#faf6f1;border-radius:11px;padding:11px 12px;font-size:12px;color:var(--mu);line-height:1.4;margin:0}.bkp-trust b{display:block;color:#1f1a1b;font-size:13px;font-weight:600}
+.bkp-acc details{border-top:1px solid var(--ln)}.bkp-acc details:last-child{border-bottom:1px solid var(--ln)}
+.bkp-acc summary{list-style:none;cursor:pointer;padding:14px 2px;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:12px}.bkp-acc summary::-webkit-details-marker{display:none}
+.bkp-acc summary::after{content:"+";font-size:20px;line-height:1;color:var(--c);font-weight:400}.bkp-acc details[open] summary::after{content:"\2212"}
+.bkp-acc .bkp-rich{padding:0 2px 16px;color:#4f4649;font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+.bkp .bkp-rich p{margin:0 0 10px}.bkp .bkp-rich ul{margin:0 0 10px;padding-left:20px;list-style:disc}.bkp-rich li{margin:4px 0}.bkp-rich a{color:var(--c)}
+.bkp-rich table{width:100%;border-collapse:collapse}.bkp-rich :is(th,td){border:0;border-bottom:1px solid #f0e8ea;padding:9px 8px;text-align:left;vertical-align:top;background:none}.bkp-rich th{width:38%;font-weight:600;color:#1f1a1b}
+.bkp-extra{margin-top:44px}.bkp .bkp-extra h2{font-size:22px;font-weight:700;color:var(--c);margin-bottom:16px;text-align:left}.bkp-extra img{display:block;max-width:100%;height:auto;margin:0 auto}.bkp .bkp-extra p{margin:0 0 12px}
+.bkp-bar{display:none}
+.bkp-zoom{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff}.bkp-zoom[open]{display:flex;align-items:center;justify-content:center}.bkp-zoom::backdrop{background:#fff}.bkp-zoom img{max-width:94vw;max-height:92vh;object-fit:contain}
+.bkp .bkp-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:#fff;font-size:26px;line-height:1;color:var(--c);z-index:1}
+@media(min-width:900px){.bkp-thumbs:not(.is-all) .bkp-late{display:none}.bkp-thumbs.is-all .bkp-more{display:none}.bkp-view .bkp-nav{opacity:0}.bkp-view:hover .bkp-nav,.bkp-nav:focus-visible{opacity:1}}
+@media(max-width:1150px) and (min-width:900px){.bkp-buy{grid-template-columns:110px 1fr}.bkp-btn--o{grid-column:1/-1}.bkp-pills{grid-template-columns:1fr 1fr}}
+@media(max-width:899px){
+.bkp{padding:12px 16px 20px}.bkp-crumb{display:none}.bkp-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.bkp-gal{position:static;grid-template-columns:minmax(0,1fr);gap:10px}.bkp-view{order:-1}.bkp-stage{height:min(92vw,520px);min-height:0}.bkp-stage figure{padding:16px}.bkp-view .bkp-nav,.bkp-hint,.bkp-more{display:none}
+.bkp-thumbs{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;gap:8px}.bkp-thumbs button{width:60px;height:60px;padding:4px}.bkp-thumbs button[aria-current]{padding:3px}
+.bkp h1{font-size:22px;margin-bottom:8px}.bkp-price b{font-size:25px}.bkp-pills{grid-template-columns:1fr 1fr}.bkp-pills--small{display:flex}
+.bkp-buy{grid-template-columns:122px 1fr}.bkp-buy [data-add]{display:none}
+.bkp-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;background:#fff;border-top:1px solid var(--ln);box-shadow:0 -8px 24px -14px rgba(0,0,0,.3);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bkp-bar>div{min-width:84px;max-width:42%}.bkp-bar b{display:block;font-size:17px;line-height:1.25;color:var(--c)}.bkp-bar small{display:block;font-size:11.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkp-bar .bkp-btn{flex:1}
+body:has(.bkp-bar){padding-bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){.bkp *{transition:none!important}}
+</style>
+
+<script>
+(() => {
+  if (customElements.get('bk-product')) return;
+  customElements.define('bk-product', class extends HTMLElement {
+    connectedCallback() {
+      if (this.done) return;
+      this.done = true;
+      const $ = (s) => this.querySelector(s), $$ = (s) => [...this.querySelectorAll(s)];
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* photos */
+      const stage = $('[data-stage]'), figs = $$('[data-media]'), thumbs = $$('[data-thumb]'), strip = $('[data-thumbs]');
+      let at = 0;
+      const mark = (i) => {
+        at = i;
+        const c = $('[data-count]'); if (c) c.textContent = i + 1;
+        thumbs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+        const t = thumbs[i];
+        if (!t) return;
+        if (t.classList.contains('bkp-late')) strip.classList.add('is-all');
+        strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, top: t.offsetTop - (strip.clientHeight - t.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
+      };
+      const go = (i, jump) => {
+        if (!figs.length) return;
+        i = (i + figs.length) % figs.length;
+        mark(i);
+        stage.scrollTo({ left: i * stage.clientWidth, behavior: jump || calm ? 'auto' : 'smooth' });
+      };
+      const goMedia = (id, jump) => { const i = figs.findIndex((f) => f.dataset.media === String(id)); if (i > -1) go(i, jump); };
+      let wait;
+      stage.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { const i = Math.round(stage.scrollLeft / stage.clientWidth); if (i !== at && figs[i]) mark(i); }, 120); }, { passive: true });
+      new ResizeObserver(() => stage.scrollTo({ left: at * stage.clientWidth, behavior: 'auto' })).observe(stage);
+      thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+      $('[data-more]')?.addEventListener('click', () => { strip.classList.add('is-all'); go(6); });
+      $('[data-prev]')?.addEventListener('click', () => go(at - 1));
+      $('[data-next]')?.addEventListener('click', () => go(at + 1));
+      stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); } });
+      /* zoom */
+      const box = $('[data-zoombox]'), big = box.querySelector('img');
+      const imgs = figs.map((f) => f.querySelector('img[data-zoom]')).filter(Boolean);
+      let z = 0;
+      const show = (i) => { z = (i + imgs.length) % imgs.length; big.src = imgs[z].dataset.zoom; big.alt = imgs[z].alt; };
+      imgs.forEach((im, i) => im.addEventListener('click', () => { show(i); box.showModal(); }));
+      const shut = () => { box.close(); go(figs.indexOf(imgs[z].closest('figure')), true); };
+      box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-close]')) shut(); });
+      box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(z + 1); if (e.key === 'ArrowLeft') show(z - 1); });
+      $('[data-zprev]')?.addEventListener('click', () => show(z - 1));
+      $('[data-znext]')?.addEventListener('click', () => show(z + 1));
+      /* quantity */
+      const q = $('[data-qty]'), minus = $('[data-minus]');
+      const setQ = (n) => { q.value = Math.max(1, parseInt(n, 10) || 1); minus.disabled = +q.value <= 1; };
+      minus.addEventListener('click', () => setQ(+q.value - 1));
+      $('[data-plus]').addEventListener('click', () => setQ(+q.value + 1));
+      q.addEventListener('change', () => setQ(q.value));
+      setQ(q.value);
+      /* options */
+      const sel = $('[data-select]');
+      if (!sel) return;
+      const vs = JSON.parse($('[data-variants]').textContent), radios = $$('[data-opt]');
+      $('[data-native]').hidden = true;
+      $('[data-opts]').hidden = false;
+      let cur = vs.find((v) => String(v.id) === sel.value) || vs[0];
+      const paint = (user) => {
+        const opt = [...sel.options].find((o) => o.value === String(cur.id));
+        opt.disabled = false; sel.value = String(cur.id);
+        radios.forEach((r) => {
+          const k = +r.dataset.opt;
+          r.checked = cur.o[k] === r.value;
+          const same = vs.find((v) => v.o.every((x, n) => n === k ? x === r.value : x === cur.o[n]));
+          r.closest('label').classList.toggle('is-out', !same || !same.a);
+        });
+        $$('[data-chosen]').forEach((e) => { e.textContent = cur.o[+e.dataset.chosen]; });
+        $$('[data-price]').forEach((e) => { e.textContent = cur.p; });
+        const was = $('[data-was]'), save = $('[data-save]');
+        was.hidden = save.hidden = !cur.w; was.textContent = cur.w || ''; save.textContent = `Save ${cur.s}%`;
+        $$('[data-title]').forEach((e) => { e.textContent = cur.t; });
+        $$('[data-add]').forEach((b) => { b.disabled = !cur.a; b.textContent = cur.a ? 'Add to cart' : 'Sold out'; });
+        $('[data-now]').disabled = !cur.a;
+        if (cur.m) goMedia(cur.m, !user);
+        if (user) { const u = new URL(location.href); u.searchParams.set('variant', cur.id); history.replaceState(history.state, '', u); }
+      };
+      radios.forEach((r) => r.addEventListener('change', () => {
+        const k = +r.dataset.opt, want = cur.o.map((x, n) => n === k ? r.value : x), fit = vs.filter((v) => v.o[k] === r.value);
+        /* exact match first, then the closest combination that exists and is in stock */
+        cur = vs.find((v) => v.o.every((x, n) => x === want[n])) || fit.find((v) => v.a) || fit[0] || cur;
+        paint(true);
+      }));
+      paint(false);
+      addEventListener('pageshow', (e) => { if (e.persisted) paint(false); });
+    }
+  });
+})();
+</script>
+
+{% schema %}
+{ "name": "Bluekites product", "settings": [] }
+{% endschema %}

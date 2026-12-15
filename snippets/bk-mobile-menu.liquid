@@ -182,3 +182,28 @@ body .fp-card__btn--outline:hover, body [class*="ai-category-products-"][class*=
 body [style*="--bkc-accent"] { --bkc-accent: #6d1228 !important; }
 body .bk-contact { --bk-glass-rgb: 109 18 40 !important; --bk-glow: #6d1228 !important; --bk-bg: #6d1228 !important; --bk-danger: #6d1228 !important; }
 </style>
+
+<style>
+/* Bluekites: home page card rows use the full phone width. Desktop is not affected. */
+@media screen and (max-width:749px){
+  :root{--bk-fit:calc((100vw - 48px)/2)}
+  /* category rows */
+  [class*="ai-category-products-"]:has(> [class$="__inner"]){width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important;padding-inline:0!important}
+  [class*="ai-category-products-"][class$="__inner"]{width:100%!important;max-width:none!important;margin-inline:0!important}
+  [class*="ai-category-products-"][class$="__body"]{padding-inline:12px 0!important}
+  [class*="ai-category-products-"][class*="__track"]{width:100%!important;margin-inline:0!important;padding-inline:0 12px!important;scroll-padding-inline:0!important}
+  [class*="ai-category-products-"][class$="__card"]{flex-basis:var(--bk-fit)!important}
+  /* Amazing Deals */
+  [class*="ai-deals-"]:has(> .ai-deals__viewport){width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important}
+  .ai-deals__products{padding-inline:12px!important;gap:8px!important;scroll-padding-inline:12px!important}
+  .ai-deals__products>.ai-deals__card{flex-basis:var(--bk-fit)!important;width:var(--bk-fit)!important;max-width:none!important}
+  /* Featured Products */
+  .fp-section .fp__inner{width:100%!important;max-width:none!important;margin-inline:0!important}
+  .fp__track{padding-inline:12px!important;scroll-padding-inline:12px!important}
+  .fp__track>.fp-card{flex-basis:var(--bk-fit)!important;width:var(--bk-fit)!important;max-width:none!important}
+  /* Our Services */
+  .bk-svc .bk-svc__panel{width:100vw!important;max-width:none!important;margin-inline:calc(50% - 50vw)!important}
+  .bk-svc .bk-svc__body{padding-inline:12px 0!important}
+  .bk-svc .bk-svc__grid{padding-inline:0 12px!important;grid-auto-columns:var(--bk-fit)!important}
+}
+</style>

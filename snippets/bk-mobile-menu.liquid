@@ -207,3 +207,12 @@ body .bk-contact { --bk-glass-rgb: 109 18 40 !important; --bk-glow: #6d1228 !imp
   .bk-svc .bk-svc__grid{padding-inline:0 12px!important;grid-auto-columns:var(--bk-fit)!important}
 }
 </style>
+
+<style>
+/* Bluekites: floating buttons on phones. Left: WhatsApp. Right: Call above Assistance. Same size and same base line. */
+@media screen and (max-width:749px){
+  body:not(:has(.bkp-bar)) shopify-chat{--shopify-chat-activator-offset:calc(16px + env(safe-area-inset-bottom,0px))!important}
+  .whatsapp-floating-button{left:20px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;width:48px!important;height:48px!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+  a.linkmate-btn--floating.linkmate-btn--bottom-right{right:20px!important;left:auto!important;bottom:calc(75px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 4px 12px rgba(0,0,0,.18)!important}
+}
+</style>

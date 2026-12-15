@@ -128,3 +128,38 @@ body #header-component .menu-list__list-item[slot=overflow] > .menu-list__link {
 }
 @media (prefers-reduced-motion: reduce) { body #header-component .menu-list__link, body #header-component .menu-list__link-icon { transition: none !important; } }
 </style>
+<style>
+/* Bluekites header buttons: location, Login, Add to cart */
+body #header-component .account-button__label, body #header-component .header-actions__cart-label { display: inline-block !important; font-size: 0 !important; line-height: 1 !important; color: inherit !important; white-space: nowrap; }
+body #header-component .account-button__label::after { content: "Login"; }
+body #header-component .header-actions__cart-label::after { content: "Add to cart"; }
+body #header-component .account-button__label::after, body #header-component .header-actions__cart-label::after { font-family: var(--font-body--family, Poppins, sans-serif); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: .01em; }
+body #header-component .header-actions__action, body #header-component .header-actions__action:hover { opacity: 1 !important; }
+@media screen and (min-width: 750px) {
+body #header-component header-actions { gap: 10px !important; }
+body #header-component .loc-pref--desktop { margin-right: 10px !important; }
+body #header-component .loc-pref--desktop .loc-pref__trigger, body #header-component .account-button__combo, body #header-component .header-actions__cart-icon { box-sizing: border-box; display: inline-flex !important; align-items: center; gap: 8px !important; height: 40px !important; min-height: 0 !important; padding: 0 15px !important; border: 1px solid rgba(217, 183, 126, .5) !important; border-radius: 999px !important; background: rgba(255, 255, 255, .06) !important; color: var(--bk-cream, #faf3ea) !important; box-shadow: none !important; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+body #header-component .header-actions__cart-icon { border-color: var(--bk-gold, #d9b77e) !important; background: linear-gradient(180deg, #ecd2a1, #d9b77e) !important; color: var(--bk-maroon-deep, #3a0000) !important; }
+body #header-component .loc-pref--desktop .loc-pref__trigger:hover, body #header-component .account-button:hover .account-button__combo { border-color: var(--bk-gold, #d9b77e) !important; background: rgba(217, 183, 126, .18) !important; color: #fff !important; }
+body #header-component .header-actions__action:hover .header-actions__cart-icon { background: linear-gradient(180deg, #f6e2ba, #e2c08a) !important; }
+body #header-component .loc-pref--desktop .loc-pref__trigger { width: auto !important; max-width: 210px !important; }
+body #header-component .loc-pref--desktop .loc-pref__text { width: auto !important; min-width: 0; max-width: 140px !important; }
+body #header-component .loc-pref--desktop .loc-pref__value { max-width: 140px !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 600 !important; color: inherit !important; }
+body #header-component .account-button__tile, body #header-component .header-actions__action .cart-icon-svg { width: 20px !important; height: 20px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: inherit !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body #header-component .account-button__tile svg { width: 17px !important; height: 19px !important; color: var(--bk-gold, #d9b77e) !important; }
+body #header-component .header-actions__action .cart-icon-svg svg { width: 20px !important; height: 20px !important; color: inherit !important; }
+body #header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden) { position: relative !important; top: auto !important; right: auto !important; flex: none; width: 20px !important; height: 20px !important; margin-right: -5px; border: 0 !important; background: var(--bk-maroon, #550000) !important; }
+body #header-component .header-actions__cart-icon .cart-bubble__background { background: transparent !important; }
+body #header-component .header-actions__cart-icon .cart-bubble__text, body #header-component .header-actions__cart-icon .cart-bubble__text-count { color: #fff !important; font-size: 11px !important; font-weight: 600; }
+}
+@media screen and (max-width: 749px) {
+body #header-component header-actions { gap: 8px !important; margin-right: 10px !important; }
+body #header-component .account-button__combo, body #header-component .header-actions__cart-icon { position: relative; display: inline-flex !important; flex-direction: column; align-items: center; gap: 4px !important; color: var(--bk-cream, #faf3ea) !important; }
+body #header-component .account-button__tile, body #header-component .header-actions__action .cart-icon-svg { width: 32px !important; height: 30px !important; border: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+body #header-component .account-button__tile svg { width: 20px !important; height: 22px !important; color: var(--bk-gold, #d9b77e) !important; }
+body #header-component .header-actions__action .cart-icon-svg svg { width: 24px !important; height: 24px !important; color: var(--bk-gold, #d9b77e) !important; }
+body #header-component .account-button__label::after, body #header-component .header-actions__cart-label::after { font-size: 10px; letter-spacing: 0; }
+body #header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden) { top: 0 !important; right: 6px !important; width: 17px !important; height: 17px !important; border: 0 !important; }
+body #header-component .header-actions__cart-icon .cart-bubble__text, body #header-component .header-actions__cart-icon .cart-bubble__text-count { font-size: 10px !important; font-weight: 700; }
+}
+</style>

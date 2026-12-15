@@ -673,7 +673,7 @@
       ],
       "name": "Feature product strip",
       "settings": {
-        "heading": "Featured Products",
+        "heading": "Our Top Picks",
         "subheading": "Popular picks from our healthcare, hygiene, personal care and food range",
         "view_all_url": "",
         "view_all_label": "View all",
@@ -703,7 +703,7 @@
         "ai_gen_block_8714476_wNQyDf": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Surgical Products",
+            "heading": "Surgical & Hospital Supplies",
             "subheading": "Quality instruments and supplies for clinical and surgical use.",
             "products": [
               "bluekites-walking-stick",
@@ -759,7 +759,7 @@
         "ai_gen_block_8714476_ti7Hmb": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Handrub and Disinfectants",
+            "heading": "Hand Hygiene & Disinfectants",
             "subheading": "Hand rubs and disinfectants for everyday hygiene and cleanliness.",
             "products": [
               "sterillium-hand-rub",
@@ -817,7 +817,7 @@
         "ai_gen_block_8714476_xXqyga": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Healthcare",
+            "heading": "Family Health & Wellness",
             "subheading": "Everyday health and wellness essentials for you and your family.",
             "products": [
               "bluekites-suvarnaprashan-gold-drops-10ml-pack-of-3",
@@ -873,7 +873,7 @@
         "ai_gen_block_8714476_DAxay8": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Cosmetics",
+            "heading": "Beauty & Skincare",
             "subheading": "Skincare and beauty products for your daily routine.",
             "products": [
               "bluekites-blustergard-cucumber-extract-refreshing-showergel-bodywash-220ml-pack-of-2",
@@ -925,7 +925,7 @@
         "ai_gen_block_8714476_ymC8QU": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Food and Gourmet",
+            "heading": "Healthy Pantry",
             "subheading": "Fine foods and gourmet picks for your kitchen and table.",
             "products": [
               "bluekites-avocado-oil-915ml",
@@ -976,7 +976,7 @@
         "ai_gen_block_8714476_JFhXpy": {
           "type": "ai_gen_block_8714476",
           "settings": {
-            "heading": "Home and Kitchen",
+            "heading": "Home & Kitchen Essentials",
             "subheading": "Everyday essentials for your home and kitchen.",
             "products": [
               "bluekites-pump-dispenser",

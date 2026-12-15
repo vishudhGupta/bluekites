@@ -7,7 +7,7 @@
 .menu-drawer .menu-drawer__close-button, .menu-drawer .menu-drawer__back-button { position: static; flex: none; margin: 0; background: transparent !important; border: 0; box-shadow: none; color: #fff !important; }
 .menu-drawer .menu-drawer__close-button svg, .menu-drawer .menu-drawer__back-button svg { filter: brightness(0) invert(1); }
 .menu-drawer .menu-drawer__back-button { flex: 1 1 auto; justify-content: flex-start; height: 60px; }
-.menu-drawer .menu-drawer__back-button .menu-drawer__menu-item-text { color: #fff; font-size: 17px; font-weight: 600; }
+.menu-drawer .menu-drawer__back-button .menu-drawer__menu-item-text { flex: none; color: #fff !important; font-size: 17px !important; font-weight: 600 !important; }
 .menu-drawer .menu-drawer__navigation { margin: 0; }
 .menu-drawer .menu-drawer__navigation > .menu-drawer__menu, .menu-drawer .menu-drawer__menu--childlist { box-sizing: border-box; width: 100%; margin: 0; padding: 4px 14px 28px; }
 .menu-drawer .menu-drawer__submenu { background: #f8f4f1; }
@@ -32,9 +32,15 @@ body:has(#Details-menu-drawer-container[open]) :is(.whatsapp-floating-button, .l
 </style>
 <script>
 (function () {
+  function build() {
   var drawer = document.querySelector('header-component .menu-drawer');
   var top = drawer && drawer.querySelector('.menu-drawer__navigation > .menu-drawer__menu');
-  if (!top || drawer.querySelector('.bk-mm-bar')) return;
+  if (!top) return;
+  if (drawer.querySelector('.bk-mm-bar') && top.querySelector('.bk-mm-label') && top.querySelector('.bk-mm-item')) return;
+  var oldBar = drawer.querySelector('.bk-mm-bar');
+  if (oldBar) { var oldClose = oldBar.querySelector('.menu-drawer__close-button'); if (oldClose && !drawer.querySelector(':scope > .menu-drawer__close-button')) drawer.insertBefore(oldClose, oldBar); oldBar.remove(); }
+  Array.prototype.forEach.call(drawer.querySelectorAll('.bk-mm-label, .bk-mm-icon'), function (e) { e.remove(); });
+  Array.prototype.forEach.call(drawer.querySelectorAll('.bk-mm-item'), function (e) { e.classList.remove('bk-mm-item', 'bk-mm-first', 'bk-mm-last'); });
   var base = 'https://cdn.shopify.com/s/files/1/0761/7167/3822/files/';
   var icons = {
     'surgical-products': '0dfbe4ab-ae02-4f64-b0d2-b082b7fb6469.png',
@@ -102,5 +108,10 @@ body:has(#Details-menu-drawer-container[open]) :is(.whatsapp-floating-button, .l
   var close = drawer.querySelector(':scope > .menu-drawer__close-button');
   drawer.insertBefore(bar, drawer.firstChild);
   if (close) bar.appendChild(close);
+  }
+  build();
+  /* The theme re-renders the header after load, so apply again whenever that happens */
+  var root = document.getElementById('header-group');
+  if (root && window.MutationObserver) new MutationObserver(build).observe(root, { childList: true, subtree: true });
 })();
 </script>

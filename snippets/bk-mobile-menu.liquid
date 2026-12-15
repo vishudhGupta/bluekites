@@ -230,3 +230,10 @@ body [style*="--bkc-accent"] { --bkc-accent: #6d1228 !important; }
 /* Bluekites: product section titles in warm champagne on the burgundy bar */
 main :is(.fp__title, .fp__subtitle, [class^="ai-category-products-"][class$="__heading"], [class^="ai-category-products-"][class$="__subheading"]) { color: #f3ddb5; }
 </style>
+<style>
+/* Bluekites: bigger, sharper logo in the phone header (header height unchanged) */
+@media screen and (max-width:749px){
+  #header-component .header-logo__image-container{width:118px;height:54px;background:url("{{ 'bk-logo-header.png' | file_url }}&width=429") center/contain no-repeat}
+  #header-component .header-logo__image-container .header-logo__image{width:100%;height:100%;max-height:none;opacity:0}
+}
+</style>

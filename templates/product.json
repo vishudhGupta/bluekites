@@ -849,8 +849,13 @@
         "padding-block-end": 32
       }
     },
+    "bk_product": {
+      "type": "bk-product-classic",
+      "settings": {}
+    },
     "17950317666aaef701": {
       "type": "_blocks",
+      "disabled": true,
       "blocks": {
         "ai_gen_block_7a1c0de_gxGXiG": {
           "type": "ai_gen_block_7a1c0de",
@@ -1195,6 +1200,7 @@
   },
   "order": [
     "main",
+    "bk_product",
     "17950317666aaef701",
     "1786530835a9d9fa97",
     "product_list_zR9Cym"

@@ -157,7 +157,7 @@
             {% if menu_icon_url != blank %}
               <span class="menu-list__link-icon-wrap" aria-hidden="true">
                 <img
-                  src="{{ menu_icon_url }}"
+                  src="{{ menu_icon_url }}{% if menu_icon_url contains '?' %}&{% else %}?{% endif %}width=90"
                   alt=""
                   class="menu-list__link-icon"
                   loading="lazy"

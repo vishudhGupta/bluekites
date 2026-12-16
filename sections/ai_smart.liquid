@@ -735,8 +735,8 @@ main [class^="ai-collection-showcase"][class$="__card"]{display:flex!important;f
 main [class^="ai-collection-showcase"][class$="__card"]:hover{border-color:#6d1228!important;box-shadow:0 8px 20px rgba(109,18,40,.1)!important;transform:none!important}
 main [class^="ai-collection-showcase"][class$="__media"]{display:grid!important;place-items:center;aspect-ratio:4/3;height:auto!important;padding:10px;background:#fff!important;border-radius:0!important}
 main [class^="ai-collection-showcase"][class$="__media"] img{width:100%!important;height:100%!important;min-height:0;object-fit:contain!important;border-radius:6px}
-main [class^="ai-collection-showcase"][class$="__media"]:has(>svg){background:#fbf3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%236d1228' stroke-opacity='.55' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M24 6 40 14v20l-16 8-16-8V14z'/%3E%3Cpath d='m8 14 16 8 16-8M24 22v20M16 10l16 8v7'/%3E%3C/svg%3E") center/52px no-repeat!important}
-main [class^="ai-collection-showcase"][class$="__media"]>svg{display:none!important}
+main [class^="ai-collection-showcase"][class$="__media"]:has(svg){background:#fbf3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%236d1228' stroke-opacity='.55' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M24 6 40 14v20l-16 8-16-8V14z'/%3E%3Cpath d='m8 14 16 8 16-8M24 22v20M16 10l16 8v7'/%3E%3C/svg%3E") center/52px no-repeat!important}
+main [class^="ai-collection-showcase"][class$="__media"]:has(svg)>*{display:none!important}
 main [class^="ai-collection-showcase"][class$="__details"]{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px;flex:1;padding:12px 14px!important;border-top:1px solid #f5ecee}
 main [class^="ai-collection-showcase"][class$="__title"]{font:600 14px/1.35 var(--font-body--family)!important;color:#1c1014!important;text-align:left;min-height:0!important;margin:0!important}
 main [class^="ai-collection-showcase"][class$="__button"]{flex:none;width:26px!important;height:26px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;font-size:0!important;box-shadow:none!important;background:#f6e9ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236d1228' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 5 5 5-5 5'/%3E%3C/svg%3E") center/16px no-repeat!important}
@@ -804,7 +804,6 @@ main [id*="__blocks_rjMP8y"],main [id*="__collection_list_7ptcU9"]{display:none!
     <nav class="bkcat__nav" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ bk_title | escape }}</span></nav>
     <div class="bkcat__row">
       <h1>{{ bk_title | escape }}</h1>
-      {%- if bk_count > 0 -%}<span class="bkcat__n">{{ bk_count }} {{ bk_count | pluralize: 'item', 'items' }}</span>{%- endif -%}
     </div>
     {%- if collection.description != blank -%}<p class="bkcat__desc">{{ collection.description | strip_html | truncatewords: 40 }}</p>{%- endif -%}
     {%- if bk_count == 0 -%}

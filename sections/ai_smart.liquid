@@ -687,6 +687,135 @@
 {% endraw %}
 </script>
 
+{%- if request.page_type == 'collection' and collection -%}
+{%- comment -%} Bluekites: category page header and design, shown under the search bar on every collection page {%- endcomment -%}
+{%- liquid
+  assign bk_title = collection.title
+  assign bk_up = bk_title | upcase
+  if bk_title == bk_up and bk_title.size > 5
+    assign bk_words = bk_title | downcase | split: ' '
+    assign bk_title = ''
+    for w in bk_words
+      assign bk_w = w | capitalize
+      assign bk_title = bk_title | append: bk_w | append: ' '
+    endfor
+    assign bk_title = bk_title | strip
+  endif
+  assign bk_count = collection.all_products_count
+-%}
+<style>
+/* Bluekites: professional category pages (loads only on collection pages) */
+html{overflow-x:clip}
+.bkcat{--bk:#6d1228;--ink:#1c1014;--line:#efe3e6;background:#fffafb;border-bottom:1px solid #efe3e6;font-family:var(--font-body--family)}
+.bkcat__in{max-width:1332px;margin:0 auto;padding:18px 0 20px;width:calc(100% - 80px)}
+.bkcat__nav{display:flex;gap:8px;font-size:13px;color:#7a686d}
+.bkcat__nav a{color:#7a686d;text-decoration:none}
+.bkcat__nav a:hover{color:var(--bk);text-decoration:underline}
+.bkcat__row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.bkcat h1{margin:0;font-family:inherit;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.bkcat__n{font-size:14px;color:#7a686d}
+.bkcat__desc{max-width:75ch;margin:8px 0 0;font-size:15px;line-height:1.6;color:#5d4b50}
+.bkcat__none{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:14px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.bkcat__none p{margin:0;font-size:15px;line-height:1.5;color:#3c2b30}
+.bkcat__none div{display:flex;gap:10px;flex-wrap:wrap}
+.bkcat__none a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--bk);border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;color:var(--bk)}
+.bkcat__none a:first-child{background:var(--bk);color:#fff}
+/* banner: no big empty space around it */
+main :is(.section,.section-content-wrapper):has([class^="ai-cat-banner"]){min-height:0!important}
+main .section-content-wrapper:has(>[class^="ai-cat-banner"]){padding-block:20px 0!important}
+/* sub-category cards */
+main [class^="ai-collection-showcase"][class$="__body"],main [class^="ai-collection-showcase"]:has(>[class$="__bar"]){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+main [class^="ai-collection-showcase"][class$="__bar"]{background:none!important;padding:28px 0 14px!important;border-radius:0!important}
+main [class^="ai-collection-showcase"][class$="__heading"]{font-size:0!important;color:#1c1014!important}
+main [class^="ai-collection-showcase"][class$="__heading"]::after{content:"Shop by category";font:700 22px/1.25 var(--font-body--family)}
+main [class^="ai-collection-showcase"][class$="__subheading"]{display:none!important}
+main [class^="ai-collection-showcase"][class$="__body"]{padding:0!important}
+main [class^="ai-collection-showcase"][class$="__grid"]{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}
+main [class^="ai-collection-showcase"][class$="__card"]{display:flex!important;flex-direction:column;height:100%;padding:0!important;border:1px solid #efe3e6!important;border-radius:14px!important;background:#fff!important;overflow:hidden;box-shadow:none!important;transition:border-color .2s,box-shadow .2s}
+main [class^="ai-collection-showcase"][class$="__card"]:hover{border-color:#6d1228!important;box-shadow:0 8px 20px rgba(109,18,40,.1)!important;transform:none!important}
+main [class^="ai-collection-showcase"][class$="__media"]{display:grid!important;place-items:center;aspect-ratio:4/3;height:auto!important;padding:10px;background:#fff!important;border-radius:0!important}
+main [class^="ai-collection-showcase"][class$="__media"] img{width:100%!important;height:100%!important;min-height:0;object-fit:contain!important;border-radius:6px}
+main [class^="ai-collection-showcase"][class$="__media"]:has(>svg){background:#fbf3f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%236d1228' stroke-opacity='.55' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M24 6 40 14v20l-16 8-16-8V14z'/%3E%3Cpath d='m8 14 16 8 16-8M24 22v20M16 10l16 8v7'/%3E%3C/svg%3E") center/52px no-repeat!important}
+main [class^="ai-collection-showcase"][class$="__media"]>svg{display:none!important}
+main [class^="ai-collection-showcase"][class$="__details"]{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:8px;flex:1;padding:12px 14px!important;border-top:1px solid #f5ecee}
+main [class^="ai-collection-showcase"][class$="__title"]{font:600 14px/1.35 var(--font-body--family)!important;color:#1c1014!important;text-align:left;min-height:0!important;margin:0!important}
+main [class^="ai-collection-showcase"][class$="__button"]{flex:none;width:26px!important;height:26px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;font-size:0!important;box-shadow:none!important;background:#f6e9ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236d1228' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 5 5 5-5 5'/%3E%3C/svg%3E") center/16px no-repeat!important}
+/* product cards */
+main .bkc{display:flex;flex-direction:column;height:100%;border:1px solid #efe3e6;border-radius:14px!important;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
+main .bkc:hover{border-color:#dcc0c8;box-shadow:0 8px 20px rgba(28,16,20,.08)}
+main .bkc .bkc__img{object-fit:contain;padding:12px}
+main .bkc .bkc__body{gap:0;padding:12px 14px 14px;border-color:#f5ecee}
+main .bkc .bkc__brand{font-size:11px;line-height:1.3;color:#8a767b}
+main .bkc .bkc__title{margin:4px 0 0!important;min-height:2.7em;font-size:14px;line-height:1.35;font-weight:500;color:#1c1014}
+main .bkc .bkc__rating{margin-top:6px}
+main .bkc .bkc__price{gap:0 8px;margin:8px 0 0!important;line-height:1.4}
+main .bkc .bkc__price>*{margin:0!important;line-height:1.4}
+main .bkc .bkc__price-now{font-size:16px;font-weight:700;color:#6d1228}
+main .bkc .bkc__price-mrp{font-size:13px;font-weight:400;color:#8a767b}
+main .bkc:has(.bkc__badge) .bkc__price-off{display:none}
+main .bkc .bkc__btn{margin-top:12px;min-height:40px;padding:0 10px;border:1px solid #6d1228;border-radius:10px;font-size:13px;background:#fff;color:#6d1228}
+main .bkc .bkc__body>:is(.bkc__form,a.bkc__btn){margin-top:auto}
+main .bkc .bkc__price+*{padding-top:0}
+main .bkc :is(form,product-form-component) .bkc__btn:not(:disabled){background:#6d1228;color:#fff}
+main .bkc .bkc__btn:hover:not(:disabled){background:#4a0e1c;border-color:#4a0e1c;color:#fff}
+/* Surgical page: product rows by sub-category */
+main [class^="ai-category-products"][class$="__heading"]{margin:24px 0 0!important;font:700 22px/1.25 var(--font-body--family)!important;color:#1c1014!important}
+main [class^="ai-category-products"][class$="__subcategory"]{margin:0!important;padding:20px 0 0!important}
+main [class^="ai-category-products"][class$="__subcategory-title"]{margin:0 0 12px!important;padding-left:10px;border-left:4px solid #6d1228;font:600 17px/1.3 var(--font-body--family)!important;color:#1c1014!important}
+main [class^="ai-category-products"][class$="__grid"]{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}
+main [class^="ai-category-products"][class$="__card"]{display:flex!important;flex-direction:column;padding:0 0 14px!important;border:1px solid #efe3e6!important;border-radius:14px!important;background:#fff!important;overflow:hidden;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+main [class^="ai-category-products"][class$="__card"]:hover{border-color:#dcc0c8!important;box-shadow:0 8px 20px rgba(28,16,20,.08)}
+main [class^="ai-category-products"][class$="__media"]{aspect-ratio:1;padding:12px;background:#fff!important;border:0!important;border-bottom:1px solid #f5ecee!important;border-radius:0!important}
+main [class^="ai-category-products"][class$="__media"] img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important}
+main [class^="ai-category-products"][class$="__title"]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;margin:12px 14px 0!important;font:500 14px/1.35 var(--font-body--family)!important;color:#1c1014!important}
+main [class^="ai-category-products"][class$="__price"]{display:flex;flex-direction:row-reverse;justify-content:flex-end;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:8px 14px 0!important;font:700 16px/1.4 var(--font-body--family)!important;color:#6d1228!important}
+main [class^="ai-category-products"][class$="__price"] s{font-size:13px;font-weight:400;color:#8a767b}
+/* PDF button in the store's colours */
+main a[class^="ai-pdf-download"]{background:#fff!important;color:#6d1228!important;border:1px solid #6d1228!important;border-radius:12px!important}
+main a[class^="ai-pdf-download"]:hover{background:#6d1228!important;color:#fff!important}
+@media(max-width:1099px){main :is([class^="ai-collection-showcase"],[class^="ai-category-products"])[class$="__grid"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:749px){
+.bkcat__in{width:auto;padding:14px 16px 16px}
+.bkcat h1{font-size:23px}
+.bkcat__desc{font-size:14px}
+.bkcat__none a{flex:1;white-space:nowrap}
+.bkcat__none div{width:100%}
+main :is([class^="ai-collection-showcase"],[class^="ai-category-products"])[class$="__grid"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+main [class^="ai-collection-showcase"][class$="__heading"]::after,main [class^="ai-category-products"][class$="__heading"]{font-size:19px!important}
+main [class^="ai-collection-showcase"][class$="__details"]{padding:10px!important}
+main [class^="ai-collection-showcase"][class$="__title"]{font-size:13px!important;overflow-wrap:anywhere}
+main .bkc .bkc__body{padding:10px 10px 12px}
+main .bkc .bkc__title,main [class^="ai-category-products"][class$="__title"]{font-size:13px!important}
+main [class^="ai-category-products"][class$="__title"],main [class^="ai-category-products"][class$="__price"]{margin-inline:10px!important}
+main .bkc .bkc__price-now,main [class^="ai-category-products"][class$="__price"]{font-size:15px!important}
+main .bkc .bkc__price-mrp,main [class^="ai-category-products"][class$="__price"] s{font-size:12px}
+main .bkc .bkc__btn{min-height:42px}
+}
+{%- if bk_count == 0 %}
+main [id$="__main"],main div:has(>a[class^="ai-pdf-download"]),main div:has(>div>a[class^="ai-pdf-download"]){display:none!important}
+{%- endif %}
+{%- if template.suffix contains 'cosmetic' %}
+/* this template carried the Handrub banner and Handrub links: not right for cosmetics */
+main [id*="__blocks_rjMP8y"],main [id*="__collection_list_7ptcU9"]{display:none!important}
+{%- endif %}
+</style>
+<div class="bkcat">
+  <div class="bkcat__in">
+    <nav class="bkcat__nav" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ bk_title | escape }}</span></nav>
+    <div class="bkcat__row">
+      <h1>{{ bk_title | escape }}</h1>
+      {%- if bk_count > 0 -%}<span class="bkcat__n">{{ bk_count }} {{ bk_count | pluralize: 'item', 'items' }}</span>{%- endif -%}
+    </div>
+    {%- if collection.description != blank -%}<p class="bkcat__desc">{{ collection.description | strip_html | truncatewords: 40 }}</p>{%- endif -%}
+    {%- if bk_count == 0 -%}
+      <div class="bkcat__none">
+        <p>No products are listed here yet. Tell us what you need and we will help you.</p>
+        <div><a href="tel:+917490013057">Call us</a><a href="{{ routes.all_products_collection_url }}">See all products</a></div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
 {% schema %}
 {
   "name": "Search bar",

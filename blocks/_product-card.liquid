@@ -7,6 +7,9 @@
   if product.compare_at_price > product.price
     assign on_sale = true
     assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+    if discount < 1
+      assign on_sale = false
+    endif
   endif
 
   assign zoom_src = ''

@@ -68,7 +68,18 @@
     </div>
 
     <div class="bkp-info">
-      <p class="bkp-vendor">{{ product.vendor }}</p>
+      <div class="bkp-top">
+        <p class="bkp-vendor">{{ product.vendor }}</p>
+        <div class="bkp-share" data-share data-url="{{ shop.url }}/products/{{ product.handle }}" data-name="{{ product.title | escape }}">
+          <button type="button" class="bkp-share__b" data-share-open aria-expanded="false" aria-controls="bkp-share-{{ section.id }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4"/></svg>Share</button>
+          <div class="bkp-share__m" id="bkp-share-{{ section.id }}" data-share-menu hidden>
+            <a data-to="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.3c-.6.6-.8 1.4-.4 2.3.9 2.2 2.5 3.8 4.8 4.7.9.3 1.7.1 2.3-.6l-1.8-1.5-1 .6c-.9-.5-1.6-1.2-2.1-2.1l.6-1z"/></svg>WhatsApp</a>
+            <a data-to="fb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h2.7l.5-3.2H14V8.4c0-1 .4-1.7 1.8-1.7h1.5V3.9a17 17 0 0 0-2.3-.2c-2.4 0-4 1.5-4 4.1v2.5H8.3v3.2H11V21z"/></svg>Facebook</a>
+            <a data-to="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Email</a>
+            <button type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg><span data-copy-text aria-live="polite">Copy link</span></button>
+          </div>
+        </div>
+      </div>
       <h1>{{ product.title }}</h1>
       <p class="bkp-price" aria-live="polite">
         <b data-price>{{ cur.price | money_without_trailing_zeros }}</b>
@@ -248,6 +259,12 @@ body:has(.bkp-bar){padding-bottom:72px}
 /* the same two buttons sit under Buy now on phones, so the floating ones are not needed here */
 body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{display:none!important}
 }
+.bkp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.bkp .bkp-top .bkp-vendor{margin:0}
+.bkp-share{position:relative;flex:none;margin-left:auto}
+.bkp-share__b{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:1px solid #ddd3d6;border-radius:11px;background:#fff;font-size:13px!important;font-weight:600!important;color:var(--c)!important}.bkp-share__b:hover,.bkp-share__b[aria-expanded=true]{border-color:var(--c);background:#fbf3f5}
+.bkp-share svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bkp-share__m{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:190px;padding:6px;border:1px solid var(--ln);border-radius:14px;background:#fff;box-shadow:0 14px 34px -12px rgba(28,16,20,.35)}
+.bkp-share__m>*{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:0 11px;border:0;border-radius:9px;background:none;font-size:14px!important;font-weight:500!important;color:#1f1a1b!important;text-decoration:none;text-align:left}.bkp-share__m>:hover{background:#fbf3f5}.bkp-share__m svg{color:var(--c)}
 @media(prefers-reduced-motion:reduce){.bkp *{transition:none!important}}
 </style>
 
@@ -260,6 +277,44 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
       this.done = true;
       const $ = (s) => this.querySelector(s), $$ = (s) => [...this.querySelectorAll(s)];
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* share: the phone's own share sheet on touch devices, a small menu elsewhere */
+      const sh = $('[data-share]');
+      if (sh) {
+        const open = $('[data-share-open]'), menu = $('[data-share-menu]'), label = $('[data-copy-text]');
+        const link = () => { const v = $('[data-select]'); return sh.dataset.url + (v && v.value ? '?variant=' + v.value : ''); };
+        const toggle = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', String(on)); };
+        const menuUp = () => {
+          const u = link(), n = sh.dataset.name, e = encodeURIComponent;
+          menu.querySelector('[data-to=wa]').href = 'https://wa.me/?text=' + e(n + '\n' + u);
+          menu.querySelector('[data-to=fb]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + e(u);
+          menu.querySelector('[data-to=mail]').href = 'mailto:?subject=' + e(n) + '&body=' + e(n + '\n' + u);
+          label.textContent = 'Copy link';
+          toggle(true);
+        };
+        open.addEventListener('click', async () => {
+          if (!menu.hidden) return toggle(false);
+          if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+            try { await navigator.share({ title: sh.dataset.name, text: sh.dataset.name, url: link() }); return; }
+            catch (err) { if (err.name === 'AbortError') return; }
+          }
+          menuUp();
+        });
+        $('[data-copy]').addEventListener('click', async () => {
+          const u = link();
+          let ok = true;
+          try { await navigator.clipboard.writeText(u); }
+          catch (err) {
+            const t = document.createElement('textarea');
+            t.value = u; t.style.cssText = 'position:fixed;opacity:0'; menu.append(t); t.select();
+            ok = document.execCommand('copy'); t.remove();
+          }
+          if (ok) { label.textContent = 'Link copied'; setTimeout(() => toggle(false), 1400); }
+          else prompt('Copy this link', u);
+        });
+        menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
+        document.addEventListener('click', (e) => { if (!menu.hidden && !sh.contains(e.target)) toggle(false); });
+        sh.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); open.focus(); } });
+      }
       /* photos */
       const stage = $('[data-stage]'), figs = $$('[data-media]'), thumbs = $$('[data-thumb]'), strip = $('[data-thumbs]');
       let at = 0;

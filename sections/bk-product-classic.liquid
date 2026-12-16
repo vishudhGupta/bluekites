@@ -18,6 +18,17 @@
   assign parts = product.description | split: '<h3>From the manufacturer</h3>'
   assign chunks = parts[0] | split: '<h3>'
   assign extra = parts[1]
+  assign first_vid = 0
+  for m in product.media
+    if m.media_type == 'video' or m.media_type == 'external_video'
+      assign first_vid = forloop.index
+      break
+    endif
+  endfor
+  assign shown = 6
+  if first_vid > 6
+    assign shown = 5
+  endif
 -%}
 <bk-product class="bkp" data-section="{{ section.id }}">
   <nav class="bkp-crumb" aria-label="Breadcrumb">
@@ -31,8 +42,9 @@
       {%- if product.media.size > 1 -%}
         <div class="bkp-thumbs" data-thumbs>
           {%- for m in product.media -%}
-            <button type="button" data-thumb="{{ m.id }}" aria-label="Show photo {{ forloop.index }}"{% if m.id == first_media.id %} aria-current="true"{% endif %}{% if forloop.index > 6 %} class="bkp-late"{% endif %}>
+            <button type="button" data-thumb="{{ m.id }}" aria-label="{% if m.media_type == 'image' %}Show photo {{ forloop.index }}{% else %}Play video{% endif %}"{% if m.id == first_media.id %} aria-current="true"{% endif %}{% if forloop.index > shown and forloop.index != first_vid %} class="bkp-late"{% endif %}>
               <img src="{{ m.preview_image | image_url: width: 180 }}" alt="" width="78" height="78" loading="lazy">
+              {%- if m.media_type == 'video' or m.media_type == 'external_video' -%}<span class="bkp-tv" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></span>{%- endif -%}
             </button>
           {%- endfor -%}
           {%- if product.media.size > 6 -%}
@@ -52,6 +64,19 @@
                   sizes="(min-width: 900px) 560px, 100vw" alt="{{ alt }}" width="{{ m.width }}" height="{{ m.height }}"
                   data-zoom="{{ m | image_url: width: 1800 }}"
                   {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+              {%- elsif m.media_type == 'video' -%}
+                {%- assign sec = m.duration | divided_by: 1000.0 | ceil -%}
+                {%- assign mm = sec | divided_by: 60 -%}
+                {%- assign ss = sec | modulo: 60 -%}
+                <div class="bkp-vid" data-vid style="--ar:{{ m.aspect_ratio | default: 1.777 }}">
+                  {{ m | video_tag: image_size: '1200x', controls: true, preload: 'none', playsinline: true }}
+                  <button type="button" class="bkp-play" data-play aria-label="Play video of {{ product.title | escape }}" hidden>
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg></span>
+                    <small>{{ mm }}:{% if ss < 10 %}0{% endif %}{{ ss }}</small>
+                  </button>
+                </div>
+              {%- elsif m.media_type == 'external_video' -%}
+                <div class="bkp-vid" style="--ar:{{ m.aspect_ratio | default: 1.777 }}">{{ m | external_video_tag }}</div>
               {%- else -%}
                 {{ m | media_tag }}
               {%- endif -%}
@@ -64,7 +89,7 @@
         {%- endif -%}
         <span class="bkp-count"><span data-count>1</span> / {{ product.media.size }}</span>
       </div>
-      <p class="bkp-hint">Click the photo to zoom</p>
+      <p class="bkp-hint" data-hint>Click the photo to zoom</p>
     </div>
 
     <div class="bkp-info">
@@ -259,6 +284,15 @@ body:has(.bkp-bar){padding-bottom:72px}
 /* the same two buttons sit under Buy now on phones, so the floating ones are not needed here */
 body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{display:none!important}
 }
+.bkp-stage figure:has(.bkp-vid){padding:0;container-type:size}
+.bkp-vid{position:relative;width:min(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);background:#000;overflow:hidden}
+.bkp-vid :is(video,iframe){position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;border:0;object-fit:contain}
+.bkp .bkp-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;padding:0;border:0;background:rgba(0,0,0,.14)}
+.bkp-play span{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:rgba(15,17,17,.72);border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s,background .2s}.bkp-play:hover span{transform:scale(1.06);background:var(--c)}
+.bkp-play svg{width:36px;height:36px;fill:#fff}
+.bkp-play small{position:absolute;left:12px;bottom:12px;padding:2px 8px;border-radius:6px;background:rgba(15,17,17,.78);color:#fff;font-size:12.5px;font-weight:600}
+.bkp-view:has(.bkp-vid.is-on) .bkp-count{display:none}
+.bkp-thumbs button{position:relative}.bkp-tv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.28)}.bkp-tv svg{width:30px;height:30px;padding:6px;border-radius:50%;background:rgba(15,17,17,.8);fill:#fff}
 .bkp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}.bkp .bkp-top .bkp-vendor{margin:0}
 .bkp-share{position:relative;flex:none;margin-left:auto}
 .bkp-share__b{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:1px solid #ddd3d6;border-radius:11px;background:#fff;font-size:13px!important;font-weight:600!important;color:var(--c)!important}.bkp-share__b:hover,.bkp-share__b[aria-expanded=true]{border-color:var(--c);background:#fbf3f5}
@@ -318,8 +352,20 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
       /* photos */
       const stage = $('[data-stage]'), figs = $$('[data-media]'), thumbs = $$('[data-thumb]'), strip = $('[data-thumbs]');
       let at = 0;
+      const vids = figs.map((f) => f.querySelector('[data-vid]'));
+      const rest = (b) => { b.classList.remove('is-on'); b.querySelector('video').controls = false; b.querySelector('[data-play]').hidden = false; };
+      const play = (b) => { const v = b.querySelector('video'); b.classList.add('is-on'); b.querySelector('[data-play]').hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); };
+      vids.forEach((b) => {
+        if (!b) return;
+        const v = b.querySelector('video');
+        rest(b);
+        b.querySelector('[data-play]').addEventListener('click', () => play(b));
+        v.addEventListener('ended', () => { if (document.fullscreenElement) return; v.load(); rest(b); });
+      });
       const mark = (i) => {
         at = i;
+        vids.forEach((b, n) => { if (b && n !== i && b.classList.contains('is-on')) { b.querySelector('video').pause(); rest(b); } });
+        const h = $('[data-hint]'); if (h) h.textContent = figs[i].querySelector('.bkp-vid') ? 'Click play to watch the video' : 'Click the photo to zoom';
         const c = $('[data-count]'); if (c) c.textContent = i + 1;
         thumbs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
         const t = thumbs[i];
@@ -337,11 +383,11 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
       let wait;
       stage.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { const i = Math.round(stage.scrollLeft / stage.clientWidth); if (i !== at && figs[i]) mark(i); }, 120); }, { passive: true });
       new ResizeObserver(() => stage.scrollTo({ left: at * stage.clientWidth, behavior: 'instant' })).observe(stage);
-      thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+      thumbs.forEach((t, i) => t.addEventListener('click', () => { go(i); if (vids[i]) play(vids[i]); }));
       $('[data-more]')?.addEventListener('click', () => { strip.classList.add('is-all'); go(6); });
       $('[data-prev]')?.addEventListener('click', () => go(at - 1));
       $('[data-next]')?.addEventListener('click', () => go(at + 1));
-      stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); } });
+      stage.addEventListener('keydown', (e) => { if (e.target.closest('video')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); } });
       /* zoom */
       const box = $('[data-zoombox]'), big = box.querySelector('img');
       const imgs = figs.map((f) => f.querySelector('img[data-zoom]')).filter(Boolean);

@@ -65,7 +65,7 @@
                   data-zoom="{{ m | image_url: width: 1800 }}"
                   {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
               {%- elsif m.media_type == 'video' -%}
-                {%- assign sec = m.duration | divided_by: 1000.0 | ceil -%}
+                {%- assign sec = m.duration | divided_by: 1000.0 | round -%}
                 {%- assign mm = sec | divided_by: 60 -%}
                 {%- assign ss = sec | modulo: 60 -%}
                 <div class="bkp-vid" data-vid style="--ar:{{ m.aspect_ratio | default: 1.777 }}">
@@ -217,6 +217,7 @@
 </bk-product>
 
 <style>
+html{overflow-x:clip}
 .bkp{--c:#6d1228;--d:#4a0e1c;--ln:#e6dde0;--mu:#6a6063;display:block;max-width:1300px;margin:0 auto;padding:22px 30px 40px;color:#1f1a1b;font-size:14px;line-height:1.55}
 .bkp *{box-sizing:border-box}.bkp [hidden]{display:none!important}
 .bkp p,.bkp h1,.bkp h2,.bkp ul,.bkp figure,.bkp fieldset{margin:0;padding:0;border:0}

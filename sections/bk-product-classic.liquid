@@ -726,8 +726,8 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
         if ((wa && call) || ++tries > 30) clearInterval(help);
       }, 500);
       /* big product: range + code drop-downs, all variants from data-big-data (Liquid lists only 250) */
-      const big = $('[data-big]');
-      if (big) {
+      const bigBox = $('[data-big]');
+      if (bigBox) {
         const D = JSON.parse($('[data-big-data]').textContent), A = $('[data-big-a]'), B = $('[data-big-b]'), idf = $('[data-big-id]');
         const rs = (n) => 'Rs. ' + n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
         const vs = D.v.map((x) => ({ id: x[0], r: x[1], l: x[2], p: x[3], w: x[4] }));

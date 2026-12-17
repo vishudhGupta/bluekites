@@ -1,7 +1,10 @@
 {%- comment -%} Bluekites product page: Classic gallery. Used by templates/product.bk-classic.json {%- endcomment -%}
 {%- liquid
   assign cur = product.selected_or_first_available_variant
-  assign first_media = cur.featured_media | default: product.featured_media
+  assign first_media = product.featured_media
+  if product.selected_variant and product.selected_variant.featured_media
+    assign first_media = product.selected_variant.featured_media
+  endif
   assign many = false
   if product.options.size > 1
     assign many = true
@@ -779,7 +782,7 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
         $$('[data-title]').forEach((e) => { e.textContent = cur.t; });
         $$('[data-add]').forEach((b) => { b.disabled = !cur.a; b.textContent = cur.a ? 'Add to cart' : 'Sold out'; });
         $('[data-now]').disabled = !cur.a;
-        if (cur.m) goMedia(cur.m);
+        if (cur.m && (user || new URL(location.href).searchParams.has('variant'))) goMedia(cur.m);
         if (user) { const u = new URL(location.href); u.searchParams.set('variant', cur.id); history.replaceState(history.state, '', u); }
       };
       radios.forEach((r) => r.addEventListener('change', () => {

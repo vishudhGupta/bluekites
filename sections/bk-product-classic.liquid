@@ -162,6 +162,11 @@
         </div>
       {%- endform -%}
 
+      <button type="button" class="bkp-enq-b" data-enq-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        <span><b>Enquire Now</b><small>Bulk, hospital or business order? Get a quote</small></span>
+      </button>
+
       <div class="bkp-help" data-help hidden><span>Need help?</span><button type="button" data-wa hidden>WhatsApp</button><a data-call hidden>Call us</a></div>
 
       {%- capture trust -%}
@@ -194,6 +199,211 @@
     <div class="bkp-extra"><h2>From the manufacturer</h2><div class="bkp-rich">{{ extra }}</div></div>
   {%- endif -%}
 
+{%- comment -%} Q&A: edit the lines below (Question || Answer, separated by ~~). Copy kept in code/bk-product-qa.liquid {%- endcomment -%}
+{%- liquid
+  assign qa = ''
+  case product.handle
+    when 'bluekites-kite-flying-reel-with-green-thread'
+      capture qa
+        echo 'What colour is the thread and the reel?||The thread is bright green and the reel is black, with a textured handle on each side.~~'
+        echo 'Where should I fly the kite?||Fly on open ground, well away from power lines, roads and crowds.~~'
+        echo 'Should I wear gloves?||Yes, wearing gloves is recommended to protect your hands while flying.~~'
+        echo 'How long is the thread?||The thread length is not listed on this page yet. Tap Enquire Now and we will confirm it for you.~~'
+        echo 'What should I do after flying?||Please pick up any loose thread so it does not harm birds or people.'
+      endcapture
+    when 'blue-kites-epsom-salt-for-bath-and-foot-soak-1-kg'
+      capture qa
+        echo 'What is this Epsom salt made of?||USP-grade magnesium sulphate crystals. Net weight 1 kg.~~'
+        echo 'How much should I use?||For a bath, add 2 cups to warm water and soak for 15-20 minutes. For a foot soak, add 1 cup to a tub of warm water and soak for 10 minutes.~~'
+        echo 'Can it be eaten or taken by mouth?||No. It is for external use only.~~'
+        echo 'Who should check with a doctor first?||If you have diabetes, ask a physician before using it.~~'
+        echo 'What else can it be used for?||It can also be used as a shower scrub and in the garden.~~'
+        echo 'How should I store it?||Keep the pack sealed in a cool, dry place.'
+      endcapture
+    when 'healthium-surgical-sutures-15-types'
+      capture qa
+        echo 'Which suture types are available?||10 absorbable types (Trusynth, Trusynth Fast, Trusynth Plus Neo, Truglyde, Truglyde Fast, Monoglyde, PDSynth, Trubarb, Trugut Plain, Trugut Chromic) and 5 non-absorbable types (Trulene, Trubond, Trulon, Trusteel, Trusilk).~~'
+        echo 'How do I choose the right one?||Choose the suture type first, then the size.~~'
+        echo 'Who can use these sutures?||They are for use by qualified medical professionals only.~~'
+        echo 'What if the pack is open or damaged?||Do not use it. Report any damage within 48 hours of delivery with an unboxing video and photos.~~'
+        echo 'Can hospitals order in bulk?||Yes. Tap Enquire Now, share your hospital details, the types, sizes and quantity you need, and our team will send you a quote.'
+      endcapture
+    when 'bactohands-alcohol-hand-rub-with-dispenser-475-ml-pack-of-2'
+      capture qa
+        echo 'How much alcohol does it contain?||Ethanol 80% v/v, as printed on the label. It also contains glycerine.~~'
+        echo 'Do I need water or a towel?||No. It is a hand rub, so it is used without water or a towel.~~'
+        echo 'What do I get in the pack?||Two 475 ml bottles, each with a pump dispenser.~~'
+        echo 'Is it safe around fire?||No. It is flammable, so keep it away from fire. Keep it away from the eyes and out of reach of children. For external use only.~~'
+        echo 'Can I return it once delivered?||As it is a liquid, it cannot be returned once delivered. If it leaks in transit, tell us within 48 hours with an unboxing video; the returns policy explains partial refunds and replacements.'
+      endcapture
+    when 'povin-povidone-iodine-solution-ip-5-500-ml-pack-of-2'
+      capture qa
+        echo 'What is the strength of this solution?||Povidone iodine IP 5%, a microbicidal solution.~~'
+        echo 'How is it used?||As the label directs: apply it at full strength, as a paint or wet soak, as often as required. For external use only; do not swallow.~~'
+        echo 'Who makes it?||Kayvee Aeropharm Pvt. Ltd. The manufacturing licence number on the label is 25-G/1044.~~'
+        echo 'I am allergic to iodine. Can I use it?||Please ask a doctor before using it. See a doctor for any deep or large wound.~~'
+        echo 'How much is in the pack?||Two bottles of 500 ml each.'
+      endcapture
+    when 'dermina-prebiotic-underarm-roll-on-45-ml'
+      capture qa
+        echo 'What are the key ingredients?||Alpha arbutin, lactic acid, salicylic acid and mandelic acid.~~'
+        echo 'What does it do?||The pack describes long-lasting odour and sweat control and care for dark underarms.~~'
+        echo 'How should I use it?||Roll it on clean, dry underarms. Try a small patch first and do not use it on broken skin. For external use only.~~'
+        echo 'How big is the bottle?||45 ml (1.52 fl oz), easy to carry.'
+      endcapture
+    when 'dermina-age-less-face-serum-30-ml'
+      capture qa
+        echo 'When should I apply this serum?||At night. Cleanse and dry your face first.~~'
+        echo 'How much should I use?||Massage 2-3 drops over the face and neck until fully absorbed.~~'
+        echo 'What are the key ingredients?||Advanced Peptide Complex 5.4%, 7D hyaluronic acid and viniferin.~~'
+        echo 'Is it heavy on the skin?||No, it has a lightweight texture.~~'
+        echo 'How much is in the bottle?||30 ml (1.01 oz).'
+      endcapture
+    when 'dermina-acne-killer-daily-facewash-60-g'
+      capture qa
+        echo 'Which skin type is it for?||Normal to oily skin.~~'
+        echo 'What are the key ingredients?||Glycolic acid (AHA) and salicylic acid (BHA), with vitamin E and charcoal beads.~~'
+        echo 'Is it paraben free?||Yes, the tube states it is free from paraben.~~'
+        echo 'How do I use it?||Massage it on wet skin, then rinse well. Avoid the eyes.~~'
+        echo 'How big is the tube?||60 g (2.02 fl oz).'
+      endcapture
+    when 'dermina-vitamin-c-creamy-facewash-60-g'
+      capture qa
+        echo 'What are the key ingredients?||Vitamin C, niacinamide, kakadu plum and a rice exfoliator.~~'
+        echo 'What does it do?||The pack describes it as refining skin texture, brightening and deeply hydrating.~~'
+        echo 'What is the texture like?||It is a creamy facewash.~~'
+        echo 'How do I use it?||Massage it on wet skin, then rinse well. Avoid the eyes.~~'
+        echo 'How big is the tube?||60 g (2.1 oz).'
+      endcapture
+    when 'dermina-niacinamide-5-fluid-sunscreen-50-g'
+      capture qa
+        echo 'What protection does it give?||The tube states broad-spectrum UVA/UVB protection, PA+++ and blue light protection.~~'
+        echo 'What is the SPF?||The SPF number is not listed on this page yet. Tap Enquire Now and we will confirm it for you.~~'
+        echo 'What are the key ingredients?||Niacinamide 5%, yuzu 2%, hyaluronic acid 1% and vitamin C 0.2%.~~'
+        echo 'When should I apply it?||Apply it before going out in the sun and reapply as directed on the pack.~~'
+        echo 'What pack does it come in?||A 50 g (1.70 oz) pump tube.'
+      endcapture
+    when 'dermina-transparent-ultra-matt-sunscreen-spf50-50-g'
+      capture qa
+        echo 'What is the SPF and PA rating?||SPF50+ and PA+++, with UVA/UVB and blue light protection, as stated on the pack.~~'
+        echo 'Does it leave a white cast?||No. It is a transparent sunscreen with no white cast.~~'
+        echo 'Is it good for oily skin?||It is oil free with a matt finish, and the pack states it is non-comedogenic.~~'
+        echo 'Is it water resistant?||Yes, as stated on the pack. Reapply as directed on the pack.~~'
+        echo 'How big is the tube?||50 g (1.76 oz).'
+      endcapture
+    when 'dermina-invisible-spray-sunscreen-spf50-100-ml'
+      capture qa
+        echo 'What is the SPF and PA rating?||SPF50 with broad-spectrum PA++++ protection against UVA and UVB.~~'
+        echo 'Can I spray it on my face?||Do not spray it directly on the face or near the eyes.~~'
+        echo 'Is it sweat and water resistant?||Yes, as stated on the can. It is a quick-dry body mist, handy for days outdoors.~~'
+        echo 'Is there any safety warning?||Keep it away from fire and heat.~~'
+        echo 'How much is in the can?||100 ml (3.38 fl oz).'
+      endcapture
+    when 'dermina-korean-glutathione-bi-layered-d-tan-soap-70-g'
+      capture qa
+        echo 'What are the key ingredients?||Glutathione, kojic acid and honey, in a bi-layered bar.~~'
+        echo 'Who is it for?||It is made for tanned skin. The pack describes gentle, non-drying exfoliation.~~'
+        echo 'How do I use it?||Lather it on wet skin and rinse well. Avoid the eyes, and use sunscreen during the day.~~'
+        echo 'How big is the bar?||70 g (2.47 oz).'
+      endcapture
+    when 'resmed-airsense-10-autoset-combo-with-airfit-n20-nasal-mask-medium'
+      capture qa
+        echo 'What is included in this combo?||The ResMed AirSense 10 AutoSet CPAP device and an AirFit N20 nasal mask in medium size.~~'
+        echo "Do I need a doctor's advice?||Yes. Please use it on the advice of your doctor and read the manual before first use.~~"
+        echo 'What are the main features?||A colour screen, a control dial and a water chamber.~~'
+        echo 'Will the medium mask fit me?||Please check your mask size before ordering. If you are not sure, ask your doctor.~~'
+        echo 'Does it come with a warranty?||Warranty details are not listed on this page yet. Tap Enquire Now and we will confirm them for you.'
+      endcapture
+    when 'resmed-airsense-10-autoset-tripack-3g-cpap-device'
+      capture qa
+        echo 'What is this device used for?||It is a ResMed CPAP device for sleep therapy. Please use it on the advice of your doctor.~~'
+        echo 'What does the screen show?||A colour screen with My Options and Sleep Report, controlled with a dial and a home button.~~'
+        echo 'Does it have a humidifier?||It has a water chamber.~~'
+        echo 'Is a mask included?||The listing describes the device only. Tap Enquire Now to confirm what is in the box.~~'
+        echo 'Does it come with a warranty?||Warranty details are not listed on this page yet. Tap Enquire Now and we will confirm them for you.'
+      endcapture
+    when 'resmed-airmini-portable-auto-cpap-machine-with-waterless-humidification'
+      capture qa
+        echo 'Is the AirMini good for travel?||Yes. It is a small, portable CPAP machine made for travel, and it comes with a travel bag.~~'
+        echo 'Does it need a water tank?||No. It uses waterless humidification, so there is no water tank.~~'
+        echo 'Which modes does it have?||AutoSet and CPAP modes, with app control over Bluetooth.~~'
+        echo 'Will my current mask work with it?||Please check that your mask works with AirMini before ordering.~~'
+        echo 'Does it come with a warranty?||Warranty details are not listed on this page yet. Tap Enquire Now and we will confirm them for you.'
+      endcapture
+    when 'resmed-airfit-f20-full-face-cpap-mask-medium'
+      capture qa
+        echo 'What does this mask cover?||It is a full face mask that covers both the nose and the mouth.~~'
+        echo 'Which size is this?||Medium. Please check your size before ordering.~~'
+        echo 'How is it held in place?||With headgear that has top and bottom straps.~~'
+        echo "Full face or nasal mask: which do I need?||A full face mask covers the nose and mouth; a nasal mask such as the AirFit N20 covers only the nose. Follow your doctor's advice."
+      endcapture
+    when 'resmed-airfit-n20-classic-nasal-mask-medium-grey'
+      capture qa
+        echo 'What does this mask cover?||It is a nasal mask that covers only the nose and leaves the mouth free.~~'
+        echo 'Which size and colour is this?||Medium size with grey headgear. Please check your size before ordering.~~'
+        echo "Nasal or full face mask: which do I need?||A nasal mask covers only the nose; a full face mask such as the AirFit F20 covers the nose and mouth. Follow your doctor's advice."
+      endcapture
+    when 'bluekites-tongue-depressor-wooden-200-units'
+      capture qa
+        echo 'How many pieces are in a pack?||200 wooden tongue depressors.~~'
+        echo 'What are they used for?||Doctors use them to hold down the tongue for throat examination. They are also used as spatulas and applicators in clinics and labs.~~'
+        echo 'Can they be reused?||No. They are single-use.~~'
+        echo 'Where are they made?||In India.'
+      endcapture
+    when 'bluekites-wastebin-biomedical-step-on-pedal-dustbin-plastic-dustbin-for-home-30l-capacity-white'
+      capture qa
+        echo 'What is the capacity?||30 litres.~~'
+        echo 'How does it open?||Press the foot pedal and the lid opens, so you do not need to touch the bin.~~'
+        echo "Where can it be used?||In hospitals and clinics as a biomedical waste bin, and in offices, bathrooms, kitchens and homes. For biomedical waste, follow your facility's colour-coding rules.~~"
+        echo 'Does the lid keep smells in?||Yes, the lid helps keep smells inside the bin.~~'
+        echo 'What is it made of?||White plastic, made in India. It weighs about 2 kg.'
+      endcapture
+  endcase
+-%}
+{%- if qa != blank -%}
+  {%- assign qa = qa | append: '~~Do you take bulk or business orders?||Yes. Tap Enquire Now on this page, share your business details and the quantity you need, and our team will get back to you with a quote.' -%}
+  {%- assign pairs = qa | split: '~~' -%}
+  <section class="bkp-qa" aria-labelledby="bkp-qa-h">
+    <h2 id="bkp-qa-h">Questions &amp; answers</h2>
+    <div class="bkp-qa__list">
+      {%- for pair in pairs -%}
+        {%- assign bits = pair | split: '||' -%}
+        {%- if bits.size == 2 -%}
+          <details{% if forloop.first %} open{% endif %}><summary><span class="bkp-qa__q">Q</span>{{ bits[0] | strip }}</summary><p><span class="bkp-qa__a">A</span>{{ bits[1] | strip }}</p></details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <button type="button" class="bkp-qa__ask" data-enq-open>Have another question? Ask us</button>
+  </section>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {%- for pair in pairs -%}
+        {%- assign bits = pair | split: '||' -%}
+        {%- if bits.size == 2 -%}
+          {%- unless forloop.first %},{% endunless -%}
+          {"@type":"Question","name":{{ bits[0] | strip | json }},"acceptedAnswer":{"@type":"Answer","text":{{ bits[1] | strip | json }}}}
+        {%- endif -%}
+      {%- endfor -%}
+    ]}
+  </script>
+  <style>
+    .bkp-qa{max-width:900px;margin:34px auto 0;padding-top:26px;border-top:1px solid var(--ln,#e6dde0)}
+    .bkp-qa h2{font-family:Poppins,var(--font-body--family),sans-serif;font-size:22px;line-height:1.3;font-weight:700;margin:0 0 14px;color:#1f1a1b}
+    .bkp-qa__list{border:1px solid var(--ln,#e6dde0);border-radius:14px;overflow:hidden;background:#fff}
+    .bkp-qa details+details{border-top:1px solid var(--ln,#e6dde0)}
+    .bkp-qa summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:15px 44px 15px 16px;position:relative;font-weight:600;font-size:14.5px;line-height:1.45;color:#1f1a1b}
+    .bkp-qa summary::-webkit-details-marker{display:none}
+    .bkp-qa summary::after{content:"+";position:absolute;right:16px;top:12px;font-size:21px;font-weight:400;color:var(--c,#6d1228)}
+    .bkp-qa details[open] summary::after{content:"\2212"}
+    .bkp-qa summary:hover{background:#fbf3f5}
+    .bkp-qa p{display:flex;gap:12px;margin:0;padding:0 16px 16px;font-size:14px;line-height:1.6;color:#4f4649}
+    .bkp-qa__q,.bkp-qa__a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700}
+    .bkp-qa__q{background:var(--c,#6d1228);color:#fff}.bkp-qa__a{background:#e9f5ec;color:#1b6b35}
+    .bkp .bkp-qa__ask{margin-top:14px;padding:0;border:0;background:none;font-weight:600;font-size:14px;color:var(--c,#6d1228);text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:899px){.bkp-qa{margin-top:24px;padding-top:20px}.bkp-qa h2{font-size:19px}.bkp-qa summary{font-size:14px;padding:13px 40px 13px 12px}.bkp-qa p{padding:0 12px 14px}}
+  </style>
+{%- endif -%}
+
   <div class="bkp-bar" data-bar>
     <div><b data-price>{{ cur.price | money_without_trailing_zeros }}</b>{% unless product.has_only_default_variant %}<small data-title>{{ cur.title }}</small>{% endunless %}</div>
     <button type="submit" form="{{ fid }}" name="add" class="bkp-btn" data-add{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Add to cart{% else %}Sold out{% endif %}</button>
@@ -206,6 +416,46 @@
       <button type="button" class="bkp-nav bkp-nav--p" data-zprev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="bkp-nav bkp-nav--n" data-znext aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     {%- endif -%}
+  </dialog>
+
+  <dialog class="bkp-enq" data-enq aria-labelledby="bkp-enq-h-{{ section.id }}">
+    {%- form 'contact', id: 'bkp-enquiry', class: 'bkp-enq__f' -%}
+      <button type="button" class="bkp-x" data-enq-close aria-label="Close">&times;</button>
+      {%- if form.posted_successfully? -%}
+        <div class="bkp-enq__ok" data-enq-done>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+          <h2 id="bkp-enq-h-{{ section.id }}">Thank you, we got your enquiry</h2>
+          <p>Our team will contact you on the phone number or email you shared.</p>
+          <button type="button" class="bkp-btn" data-enq-close>Done</button>
+        </div>
+      {%- else -%}
+        <h2 id="bkp-enq-h-{{ section.id }}">Business enquiry</h2>
+        <p class="bkp-enq__for">For: <b>{{ product.title }}</b></p>
+        {%- if form.errors -%}<p class="bkp-enq__err" data-enq-err>{{ form.errors | default_errors }}</p>{%- endif -%}
+        <input type="hidden" name="contact[Enquiry type]" value="Product business enquiry">
+        <input type="hidden" name="contact[Product]" value="{{ product.title | escape }}">
+        <input type="hidden" name="contact[Product link]" value="{{ shop.url }}{{ product.url }}">
+        <input type="hidden" name="contact[Option chosen]" value="{{ cur.title | escape }}" data-enq-variant>
+        <div class="bkp-enq__g">
+          <label>Your name *<input type="text" name="contact[Name]" autocomplete="name" required maxlength="80"></label>
+          <label>Business / organisation name *<input type="text" name="contact[Business name]" autocomplete="organization" required maxlength="120"></label>
+          <label>Business type *
+            <select name="contact[Business type]" required>
+              <option value="">Choose one</option>
+              <option>Hospital</option><option>Clinic / doctor</option><option>Pharmacy / chemist</option><option>Distributor / dealer</option><option>Retail shop</option><option>Corporate / office</option><option>Hotel / institution</option><option>Other</option>
+            </select>
+          </label>
+          <label>Phone number *<input type="tel" name="contact[Phone]" autocomplete="tel" required pattern="[0-9+ ()\-]{8,18}" title="Enter a phone number with at least 8 digits"></label>
+          <label>Email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+          <label>City *<input type="text" name="contact[City]" autocomplete="address-level2" required maxlength="60"></label>
+          <label>GST number (optional)<input type="text" name="contact[GST number]" maxlength="15" pattern="[0-9A-Za-z]{15}" title="15-character GSTIN"></label>
+          <label>Quantity needed *<input type="text" name="contact[Quantity needed]" required maxlength="60" placeholder="e.g. 50 packs a month"></label>
+          <label class="bkp-enq__w">Message (optional)<textarea name="contact[body]" rows="3" maxlength="1000" placeholder="Delivery location, timeline or any other details"></textarea></label>
+        </div>
+        <button type="submit" class="bkp-btn">Send enquiry</button>
+        <p class="bkp-enq__note">We use these details only to reply to your enquiry.</p>
+      {%- endif -%}
+    {%- endform -%}
   </dialog>
 
   <script type="application/json" data-variants>[
@@ -300,6 +550,25 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
 .bkp-share svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bkp-share__m{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:190px;padding:6px;border:1px solid var(--ln);border-radius:14px;background:#fff;box-shadow:0 14px 34px -12px rgba(28,16,20,.35)}
 .bkp-share__m>*{display:flex;align-items:center;gap:11px;width:100%;min-height:42px;padding:0 11px;border:0;border-radius:9px;background:none;font-size:14px!important;font-weight:500!important;color:#1f1a1b!important;text-decoration:none;text-align:left}.bkp-share__m>:hover{background:#fbf3f5}.bkp-share__m svg{color:var(--c)}
+.bkp .bkp-enq-b{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:11px 14px;border:1.5px dashed #c9a3ad;border-radius:12px;background:#fbf3f5;text-align:left;color:var(--c)}
+.bkp-enq-b:hover{border-style:solid;border-color:var(--c);background:#f8e9ed}
+.bkp-enq-b svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--c);fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.bkp-enq-b b{display:block;font-size:15px;line-height:1.3}.bkp-enq-b small{display:block;font-size:12.5px;color:var(--mu);line-height:1.35}
+.bkp-enq{width:min(640px,94vw);max-height:92vh;max-height:92dvh;padding:0;border:0;border-radius:18px;box-shadow:0 24px 60px -20px rgba(28,16,20,.45);color:#1f1a1b}
+.bkp-enq::backdrop{background:rgba(28,16,20,.55)}
+.bkp-enq__f{position:relative;padding:24px 24px 20px;font-size:14px}
+.bkp-enq h2{font-family:Poppins,var(--font-body--family),sans-serif;font-size:21px;line-height:1.3;margin:0 48px 4px 0;color:var(--d)}
+.bkp-enq .bkp-x{top:14px;right:14px;width:38px;height:38px;font-size:22px}
+.bkp-enq__for{margin:0 0 14px;font-size:13px;color:var(--mu)}.bkp-enq__for b{color:#1f1a1b;font-weight:600}
+.bkp-enq__g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-bottom:16px}
+.bkp-enq label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:#3d3538}
+.bkp-enq :is(input,select,textarea){width:100%;min-height:44px;padding:9px 12px;border:1px solid #d9cfd2;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:400;color:#1f1a1b}
+.bkp-enq textarea{min-height:76px;resize:vertical}.bkp-enq :is(input,select,textarea):focus{outline:2px solid var(--c);outline-offset:0;border-color:var(--c)}
+.bkp-enq__w{grid-column:1/-1}.bkp-enq .bkp-btn{width:100%}
+.bkp-enq__note{margin:10px 0 0;font-size:12px;color:var(--mu);text-align:center}
+.bkp-enq__err{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#fdecee;color:#9b1c2e;font-size:13px}
+.bkp-enq__ok{text-align:center;padding:16px 6px 4px}.bkp-enq__ok svg{width:58px;height:58px;fill:none;stroke:#1b6b35;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}.bkp-enq__ok h2{margin:0 0 6px}.bkp-enq__ok p{margin:0 0 18px;color:var(--mu)}
+@media(max-width:599px){.bkp-enq{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:18px 18px 0 0}.bkp-enq__f{padding:20px 16px calc(16px + env(safe-area-inset-bottom))}.bkp-enq__g{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.bkp *{transition:none!important}}
 </style>
 
@@ -312,6 +581,23 @@ body.bkp-wa .whatsapp-floating-button,body.bkp-call .linkmate-btn--floating{disp
       this.done = true;
       const $ = (s) => this.querySelector(s), $$ = (s) => [...this.querySelectorAll(s)];
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* business enquiry: Shopify contact form in a dialog; the lead goes to the store's contact email */
+      const enq = $('[data-enq]');
+      if (enq) {
+        const openEnq = () => {
+          const sel = $('[data-select]'), vf = enq.querySelector('[data-enq-variant]');
+          if (sel && vf && sel.selectedOptions[0]) vf.value = sel.selectedOptions[0].textContent.split(' - ')[0].trim();
+          enq.showModal();
+          const first = enq.querySelector('input:not([type=hidden]),[data-enq-close]:not(.bkp-x)');
+          if (first) first.focus();
+        };
+        $$('[data-enq-open]').forEach((b) => b.addEventListener('click', openEnq));
+        enq.addEventListener('click', (e) => { if (e.target === enq || e.target.closest('[data-enq-close]')) enq.close(); });
+        if (enq.querySelector('[data-enq-done],[data-enq-err]')) {
+          enq.showModal();
+          if (enq.querySelector('[data-enq-done]')) history.replaceState(history.state, '', location.pathname + location.search.replace(/[?&]contact_posted=[^&]*/, '').replace(/^&/, '?'));
+        }
+      }
       /* share: the phone's own share sheet on touch devices, a small menu elsewhere */
       const sh = $('[data-share]');
       if (sh) {

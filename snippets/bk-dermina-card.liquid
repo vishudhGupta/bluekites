@@ -1,0 +1,5 @@
+{%- comment -%} Bluekites: small Dermina product card. Takes p (product) {%- endcomment -%}
+{%- liquid
+  assign v = p.selected_or_first_available_variant
+-%}
+<li><a href="{{ p.url }}"><span class="drs-pic">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="" width="480" height="480" loading="lazy">{%- endif -%}</span><span class="drs-t">{{ p.title | remove_first: 'Dermina ' }}</span><span class="drs-p"><b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span></a></li>

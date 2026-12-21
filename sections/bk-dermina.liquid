@@ -121,10 +121,10 @@
 .drm .drm-n{font-size:15px;color:var(--mu)}
 .drm-arch{display:block;justify-self:center;width:min(430px,100%);height:500px;border:14px solid #c3dbd1;border-bottom:0;border-radius:230px 230px 0 0;background:#fff;overflow:hidden;margin-top:36px}
 .drm-arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.drm-chips{position:sticky;top:0;z-index:4;display:flex;gap:10px;justify-content:center;padding:16px 30px;background:#fff;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}.drm-chips::-webkit-scrollbar{display:none}
+.drm-chips{scroll-margin-top:172px;display:flex;gap:10px;justify-content:center;padding:16px 30px;background:#fff;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}.drm-chips::-webkit-scrollbar{display:none}
 .drm-chips button{flex:none;min-height:44px;padding:0 20px;border:1px solid var(--ln);border-radius:99px;background:#fff;color:var(--ink);font:500 15.5px/1 Jost,sans-serif;cursor:pointer}
 .drm-chips button:hover{border-color:var(--g)}.drm-chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.drm-list{padding:14px 0 30px;scroll-margin-top:190px}
+.drm-list{padding:14px 0 30px}
 .drm section{padding-top:36px;scroll-margin-top:70px}.drm section[hidden]{display:none}
 .drm h2{font-size:32px;font-weight:400;line-height:1.2}.drm h2+p{color:var(--mu);font-size:16.5px;margin:2px 0 20px}
 .drm section ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
@@ -150,14 +150,12 @@
 (() => {
   const root = document.querySelector('.drm'); if (!root || root.dataset.on) return; root.dataset.on = '1';
   const chips = [...root.querySelectorAll('[data-f]')], secs = [...root.querySelectorAll('.drm-list section')];
-  const bar = root.querySelector('.drm-chips'), pin = () => { let h = 0; document.querySelectorAll('header, #header-group, .header-section, [class*=header]').forEach((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if ((s.position === 'sticky' || s.position === 'fixed') && r.top <= 60 && r.height < 200 && r.width > innerWidth * .8) h = Math.max(h, r.bottom); }); bar.style.top = Math.round(h) + 'px'; bar.style.scrollMarginTop = Math.round(h) + 'px'; };
-  addEventListener('scroll', () => requestAnimationFrame(pin), { passive: true }); pin();
   const show = (f) => {
     if (f !== 'all' && !secs.some((s) => s.id === f)) f = 'all';
     secs.forEach((s) => { s.hidden = f !== 'all' && s.id !== f; });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
   };
-  const top = () => root.querySelector('.drm-list').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const top = () => root.querySelector('.drm-chips').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   chips.forEach((c) => c.addEventListener('click', () => { show(c.dataset.f); history.replaceState(history.state, '', c.dataset.f === 'all' ? location.pathname + location.search : '#' + c.dataset.f); top(); }));
   root.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.go); top(); }));
   if (location.hash.length > 1) { show(location.hash.slice(1)); setTimeout(top, 300); }

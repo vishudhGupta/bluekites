@@ -1,0 +1,86 @@
+{%- comment -%} Bluekites: 3M Littmann brand page. Used by templates/collection.littmann.json for the main range and its sub categories {%- endcomment -%}
+{%- liquid
+  assign main = collections['littmann']
+  assign subs = 'Cardiology|littmann-cardiology|For heart and lung work in ICU, emergency and cardiology;Classic|littmann-classic|For daily checks, students, and child and infant sizes;Lightweight|littmann-lightweight|For blood pressure and basic vitals;Digital|littmann-digital|Amplified sound and noise cancellation;Accessories|littmann-accessories|Spare parts, eartips and name tags' | split: ';'
+  assign is_main = false
+  if collection.handle == 'littmann'
+    assign is_main = true
+  endif
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<div class="ltm">
+  <div class="ltm-hero"><div class="ltm-in">
+    <div class="ltm-txt">
+      <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {% if is_main %}<span>3M Littmann</span>{% else %}<a href="{{ main.url | default: '/collections/littmann' }}">3M Littmann</a> / <span>{{ collection.title | remove: 'Littmann ' }}</span>{% endif %}</nav>
+      <h1>{% if is_main %}3M Littmann stethoscopes{% else %}{{ collection.title }}{% endif %}</h1>
+      <p class="ltm-lead">{% if is_main %}From a first stethoscope to digital cardiology models. Pick by the work you do, then choose your colour.{% else %}{%- for s in subs -%}{%- assign x = s | split: '|' -%}{%- if x[1] == collection.handle -%}{{ x[2] }}.{%- endif -%}{%- endfor -%}{% endif %}</p>
+    </div>
+    {%- assign hero = collection.products.first -%}{%- if is_main -%}{%- assign top = all_products['littmann-cardiology-iv-diagnostic-stethoscope'] -%}{%- if top.featured_image -%}{%- assign hero = top -%}{%- endif -%}{%- endif -%}
+    {%- if hero.featured_image -%}<a class="ltm-disc" href="{{ hero.url }}" aria-label="{{ hero.title | escape }}"><img src="{{ hero.featured_image | image_url: width: 900 }}" srcset="{{ hero.featured_image | image_url: width: 500 }} 500w, {{ hero.featured_image | image_url: width: 900 }} 900w" sizes="(min-width:900px) 440px, 70vw" alt="{{ hero.title | escape }}" width="900" height="900" fetchpriority="high"></a>{%- endif -%}
+  </div></div>
+
+  <nav class="ltm-nav" aria-label="Littmann categories"><ul>
+    <li><a href="/collections/littmann"{% if is_main %} aria-current="page"{% endif %}>All</a></li>
+    {%- for s in subs -%}{%- assign x = s | split: '|' -%}
+    <li><a href="/collections/{{ x[1] }}"{% if x[1] == collection.handle %} aria-current="page"{% endif %}>{{ x[0] }}</a></li>
+    {%- endfor -%}
+  </ul></nav>
+
+  <div class="ltm-in ltm-list">
+    {%- if collection.products_count == 0 -%}<p class="ltm-none">These products are being added. Please check back soon, or <a href="/pages/contact">contact us</a>.</p>{%- endif -%}
+    {%- paginate collection.products by 50 -%}
+    {%- if is_main -%}
+      {%- for s in subs -%}
+        {%- assign x = s | split: '|' -%}
+        {%- capture list -%}{%- for p in collection.products -%}{%- if p.tags contains x[1] -%}{%- render 'bk-littmann-card', p: p -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- if list contains '<li' -%}<section><div class="ltm-h"><div><h2>{{ x[0] }}</h2><p>{{ x[2] }}</p></div><a href="/collections/{{ x[1] }}">See all {{ x[0] | downcase }}</a></div><ul>{{ list }}</ul></section>{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <section><ul>{%- for p in collection.products -%}{%- render 'bk-littmann-card', p: p -%}{%- endfor -%}</ul></section>
+    {%- endif -%}
+    {%- endpaginate -%}
+
+    {%- unless collection.handle == 'littmann-accessories' -%}
+    <section class="ltm-pick"><h2>Which one is right for you?</h2>
+      <div class="ltm-tw"><table><thead><tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">Patients</th><th scope="col">Warranty</th></tr></thead><tbody>
+        <tr><th scope="row">Lightweight II S.E.</th><td>Blood pressure and basic vitals</td><td>Adults</td><td>2 years</td></tr>
+        <tr><th scope="row">Classic III</th><td>Daily checks, MBBS and nursing students</td><td>Adults and children</td><td>5 years</td></tr>
+        <tr><th scope="row">Classic II Pediatric, Infant</th><td>Child and newborn care</td><td>Children, babies</td><td>3 years</td></tr>
+        <tr><th scope="row">Cardiology IV</th><td>Detailed heart and lung work</td><td>Adults and children</td><td>7 years</td></tr>
+        <tr><th scope="row">Master Cardiology</th><td>Top mechanical sound</td><td>Adults, children with adaptor</td><td>7 years</td></tr>
+        <tr><th scope="row">CORE Digital</th><td>Noisy wards, recording sounds</td><td>Adults and children</td><td>2 years limited</td></tr>
+      </tbody></table></div>
+    </section>
+    {%- endunless -%}
+  </div>
+</div>
+
+<style>
+.bkcat{display:none!important}
+.ltm{--n:#13263a;--r:#b3202c;--mu:#4b5d6f;--ln:#d3dae1;--bg:#e9edf1;font-family:Archivo,var(--font-body--family),sans-serif;color:var(--n);background:#fff;width:100vw;margin-left:calc(50% - 50vw);line-height:1.5}
+.ltm *,.ltm-card *{box-sizing:border-box}.ltm :is(h1,h2,h3,p,ul){margin:0;padding:0}.ltm ul{list-style:none}
+.ltm :is(h1,h2,h3){font-family:inherit;color:var(--n);text-wrap:balance}
+.ltm a:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.ltm-in{width:min(1300px,calc(100% - 60px));margin:0 auto}
+.ltm-hero{background:var(--bg);overflow:hidden}
+.ltm-hero .ltm-in{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;min-height:430px}
+.ltm-txt{padding:30px 0 40px}.ltm nav{font-size:14.5px;color:var(--mu)}.ltm-txt nav a{color:inherit}
+.ltm h1{font-size:clamp(38px,5.4vw,72px);font-weight:700;line-height:1.04;letter-spacing:-.02em;margin:26px 0 18px}
+.ltm .ltm-lead{font-size:20px;max-width:36ch;color:var(--mu)}
+.ltm-disc{display:flex;align-items:center;justify-content:center;width:520px;aspect-ratio:1;border-radius:50%;background:#fff;border:14px solid var(--n);box-shadow:0 0 0 9px #c3ccd5;margin:-30px -60px -60px auto;overflow:hidden}
+.ltm-disc img{width:78%;height:78%;object-fit:contain}
+.ltm-nav{background:var(--n)}.ltm-nav ul{display:flex;gap:4px;width:min(1300px,calc(100% - 60px));margin:0 auto;overflow-x:auto;scrollbar-width:none}.ltm-nav ul::-webkit-scrollbar{display:none}
+.ltm-nav a{display:flex;align-items:center;min-height:54px;padding:0 20px;color:#d5dee7;font-size:16.5px;font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent}.ltm-nav li:first-child a{padding-left:0;margin-right:16px}
+.ltm-nav a:hover{color:#fff}.ltm-nav a[aria-current]{color:#fff;border-color:#fff}.ltm-nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+.ltm-list{padding:10px 0 60px}.ltm section{padding-top:44px}
+.ltm-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 30px;margin-bottom:20px}.ltm h2{font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.01em}.ltm-h p{color:var(--mu);font-size:17px;margin-top:4px}.ltm-h a{color:var(--n);font-weight:600;font-size:16px;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.ltm section>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+.ltm-pick h2{margin-bottom:16px}.ltm-tw{overflow-x:auto}.ltm table{width:100%;min-width:640px;border-collapse:collapse;font-size:16.5px}.ltm :is(th,td){text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--ln);font-weight:400}.ltm tbody th{font-weight:600}.ltm thead th{color:var(--mu);border:0;font-size:15px}
+.ltm .ltm-none{padding:50px 0 0;font-size:18px}
+@media(max-width:1000px){.ltm section>ul{grid-template-columns:repeat(3,minmax(0,1fr))}.ltm-disc{width:400px;margin-right:-90px}}
+@media(max-width:749px){.ltm-in,.ltm-nav ul{width:calc(100% - 32px)}.ltm-hero .ltm-in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.ltm-txt{padding:18px 0 22px}.ltm h1{margin:16px 0 12px}.ltm .ltm-lead{font-size:18px}.ltm-disc{width:290px;border-width:10px;margin:0 -50px -70px auto}.ltm section>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.ltm h2{font-size:27px}.ltm-nav a{padding:0 14px}}
+.ltm-card{min-width:0;list-style:none}.ltm-card a{display:block;color:#13263a;text-decoration:none}.ltm-pic{display:block;aspect-ratio:1;border:1px solid #d3dae1;border-radius:12px;background:#fff;overflow:hidden}.ltm-pic img{display:block;width:100%;height:100%;object-fit:contain;padding:7%;transition:transform .3s}.ltm-card a:hover .ltm-pic{border-color:#13263a}.ltm-card a:hover img{transform:scale(1.04)}.ltm-t{display:block;margin:13px 0 3px;font-size:17px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.ltm-card a:hover .ltm-t{text-decoration:underline;text-underline-offset:3px}.ltm-o{display:block;color:#4b5d6f;font-size:15px}.ltm-p{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;margin-top:5px}.ltm-p b{font-size:19px;font-weight:700}.ltm-p s{font-size:15px;color:#4b5d6f}@media(prefers-reduced-motion:reduce){.ltm-pic img{transition:none}}
+</style>
+{% schema %}
+{ "name": "Littmann brand page", "settings": [] }
+{% endschema %}

@@ -47,6 +47,7 @@ bk-product.bkp :is(h1,h2,h3,p,a,li,td,th,summary,button,input,select,span,b,labe
 {%- for v in product.variants -%}{%- if v.image -%}.bkp .bkp-pill:nth-child({{ forloop.index }}) span{background-image:url("{{ v.image | image_url: width: 140 }}")}{%- endif -%}{%- endfor -%}
 {%- endif -%}
 @media(max-width:749px){.bkp .bkp-pill span,.bkp .bkp-pill input:checked+span{padding-left:54px;background-size:40px 40px;font-size:13px}}
+{%- if product.price_max == 0 -%}.bkp .bkp-price,.bkp-bar [data-price]{display:none!important}{%- endif -%}
 .lts{width:100vw;margin:34px 0 0 calc(50% - 50vw);padding:38px max(16px,calc(50vw - 620px)) 44px;background:#e9edf1;font-family:Archivo,Poppins,sans-serif;color:#13263a;box-sizing:border-box}
 .lts *{box-sizing:border-box}.lts :is(h2,p,ul){margin:0;padding:0;list-style:none}
 .lts-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px;margin-bottom:22px}.lts h2{font:700 30px/1.15 Archivo,sans-serif;letter-spacing:-.01em;color:#13263a}

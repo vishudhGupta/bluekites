@@ -79,7 +79,7 @@
       </div>
     {%- endif -%}
 
-    <div class="bkc__price">
+    <div class="bkc__price"{% if product.price_max == 0 %} style="display:none"{% endif %}>
       <span class="bkc__price-now">
         {%- if product.price_varies -%}From {% endif -%}{{ product.price | money }}
       </span>

@@ -1,0 +1,87 @@
+{%- comment -%} Bluekites: Dermina look for product pages. Rendered by sections/bk-product-classic.liquid when the title contains Dermina {%- endcomment -%}
+{%- liquid
+  assign t = product.title | downcase
+  assign key = 'creams'
+  assign label = 'Creams and gels'
+  assign find = 'cream'
+  if t contains ' kit' or t contains ' duo' or t contains ' trio' or t contains ' ritual'
+    assign key = 'kits'
+    assign label = 'Kits'
+    assign find = ' kit'
+  elsif t contains 'lip balm'
+    assign key = 'lip-care'
+    assign label = 'Lip care'
+    assign find = 'lip balm'
+  elsif t contains 'sunscreen'
+    assign key = 'sunscreen'
+    assign label = 'Sunscreen'
+    assign find = 'sunscreen'
+  elsif t contains 'facewash' or t contains 'face wash'
+    assign key = 'face-wash'
+    assign label = 'Face wash'
+    assign find = 'facewash'
+  elsif t contains 'hair' or t contains 'shampoo'
+    assign key = 'hair-care'
+    assign label = 'Hair care'
+    assign find = 'hair'
+  elsif t contains 'face serum'
+    assign key = 'serums'
+    assign label = 'Serums'
+    assign find = 'face serum'
+  elsif t contains 'body' or t contains 'soap' or t contains 'roll-on'
+    assign key = 'body-care'
+    assign label = 'Body care'
+    assign find = 'body'
+  endif
+  assign range = collections['dermina']
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+{%- if range.products_count > 1 -%}
+<div class="drs">
+  <div class="drs-h"><div><h2>More from Dermina</h2><div class="drs-line" aria-hidden="true"><i></i><i></i><b></b></div></div><p><a href="{{ range.url }}#{{ key }}">All {{ label | downcase }}</a><a href="{{ range.url }}">Full range</a></p></div>
+  <ul>
+    {%- assign n = 0 -%}
+    {%- for p in range.products limit: 50 -%}
+      {%- assign pt = p.title | downcase -%}
+      {%- if p.id != product.id and p.available and pt contains find and n < 4 -%}
+        {%- assign n = n | plus: 1 -%}{%- render 'bk-dermina-card', p: p -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if n < 4 -%}
+      {%- for p in range.products limit: 50 -%}
+        {%- assign pt = p.title | downcase -%}
+        {%- unless p.id == product.id or pt contains find or n >= 4 -%}
+          {%- if p.available -%}{%- assign n = n | plus: 1 -%}{%- render 'bk-dermina-card', p: p -%}{%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</div>
+{%- endif -%}
+<style>
+[id*="product_list_zR9Cym"]{display:none}
+bk-product.bkp{--c:#2b7a62;--d:#1d5b48;--ln:#dfe5df;--mu:#59645f;font-family:Jost,Poppins,sans-serif}
+bk-product.bkp :is(h1,h2,h3,p,a,li,td,th,summary,button,input,span,b,label){font-family:Jost,Poppins,sans-serif}
+.bkp .bkp-vendor{font-size:24px;font-weight:400;letter-spacing:.01em;color:#25302c}
+.bkp .bkp-info h1{font-size:34px;font-weight:500;line-height:1.2;letter-spacing:0;color:#25302c}
+.bkp .bkp-info h1::after{content:"";display:block;width:240px;height:10px;margin-top:16px;background:radial-gradient(circle at 5px 5px,#2b7a62 4.5px,transparent 5px),radial-gradient(circle at 21px 5px,#2b7a62 4.5px,transparent 5px),linear-gradient(#2b7a62,#2b7a62) 34px 4px/206px 2px no-repeat}
+.bkp :is(.bkp-btn,.bkp-qty,.bkp-share__b,.bkp-enq-b){border-radius:99px}
+.bkp .bkp-btn{font-size:17px;font-weight:500}
+.bkp .bkp-enq-b{border-style:solid;border-color:#c3dbd1;background:#f3f4ef}
+.bkp .bkp-rich{font-size:16.5px;line-height:1.6}
+.bkp .bkp-acc :is(summary,h3){font-size:18px;font-weight:500}
+.bkp :is(.bkp-view,.bkp-thumbs button){background:#f3f4ef}
+.drs{--g:#2b7a62;width:100vw;margin:34px 0 0 calc(50% - 50vw);padding:38px max(16px,calc(50vw - 620px)) 44px;background:#f3f4ef;font-family:Jost,Poppins,sans-serif;color:#25302c;box-sizing:border-box}
+.drs *{box-sizing:border-box}.drs :is(h2,p,ul){margin:0;padding:0;list-style:none}
+.drs-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 30px;margin-bottom:24px}
+.drs h2{font:400 32px/1.2 Jost,sans-serif;color:#25302c}
+.drs-line{display:flex;align-items:center;gap:7px;margin-top:12px}.drs-line i{width:9px;height:9px;border-radius:50%;background:var(--g)}.drs-line b{width:180px;height:2px;background:var(--g)}
+.drs-h p{display:flex;flex-wrap:wrap;gap:10px}.drs-h a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--g);border-radius:99px;color:#1d5b48;font-size:16px;font-weight:500;text-decoration:none}.drs-h a:hover{background:var(--g);color:#fff}
+.drs ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.drs li a{display:block;color:inherit;text-decoration:none}.drs a:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.drs-pic{display:block;aspect-ratio:1/1.08;border-radius:999px 999px 14px 14px;background:#fff;overflow:hidden}
+.drs-pic img{display:block;width:100%;height:100%;object-fit:contain;padding:12% 8% 5%}
+.drs-t{display:block;margin:14px 0 6px;font-size:17px;font-weight:500;line-height:1.3}.drs li a:hover .drs-t{color:var(--g)}
+.drs-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.drs-p b{font-size:19px;font-weight:600;color:#1d5b48}.drs-p s{font-size:15px;color:#59645f}
+@media(max-width:749px){.bkp .bkp-info h1{font-size:27px}.drs{padding-block:28px 32px}.drs h2{font-size:27px}.drs ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.drs-t{font-size:15.5px}}
+</style>

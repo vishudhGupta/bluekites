@@ -29,7 +29,7 @@
   <div class="bkc__media" data-bkc-zoom>
     {%- if on_sale -%}
       <span class="bkc__badge">-{{ discount }}%</span>
-    {%- elsif product.available == false -%}
+    {%- elsif product.available == false and product.vendor != '3M Littmann' -%}
       <span class="bkc__badge bkc__badge--muted">Sold out</span>
     {%- elsif s.badge_text != blank -%}
       <span class="bkc__badge">{{ s.badge_text | escape }}</span>
@@ -103,7 +103,7 @@
         <a href="{{ product.url }}" class="bkc__btn">Choose options</a>
       {%- endif -%}
     {%- else -%}
-      <button type="button" class="bkc__btn" disabled>Sold out</button>
+      {%- if product.vendor == '3M Littmann' -%}<a href="{{ product.url }}#enquiry" class="bkc__btn">Enquire now</a>{%- else -%}<button type="button" class="bkc__btn" disabled>Sold out</button>{%- endif -%}
     {%- endif -%}
   </div>
 </article>

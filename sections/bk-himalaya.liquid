@@ -1,0 +1,152 @@
+{%- comment -%} Bluekites: Himalaya brand page. Used by templates/collection.himalaya.json {%- endcomment -%}
+{%- liquid
+  assign g_ayur = ''
+  assign g_skin = ''
+  assign g_body = ''
+  assign g_hair = ''
+  assign g_oral = ''
+  assign g_baby = ''
+  assign g_pet = ''
+  assign hero = all_products['himalaya-organic-ashwagandha']
+-%}
+{%- paginate collection.products by 100 -%}
+{%- for p in collection.products -%}
+  {%- capture card -%}
+    {%- assign v = p.selected_or_first_available_variant -%}
+    {%- assign off = 0 -%}{%- if v.compare_at_price > v.price -%}{%- assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price -%}{%- endif -%}
+    <li class="hm-card">
+      <a class="hm-pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+        {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" srcset="{{ p.featured_image | image_url: width: 300 }} 300w, {{ p.featured_image | image_url: width: 480 }} 480w, {{ p.featured_image | image_url: width: 720 }} 720w" sizes="(min-width:1100px) 290px, 46vw" alt="" width="480" height="480" loading="lazy">{%- endif -%}
+        {%- if off > 0 -%}<span class="hm-off">Save {{ off }}%</span>{%- endif -%}
+      </a>
+      <h3><a href="{{ p.url }}">{{ p.title | remove_first: 'Himalaya ' }}</a></h3>
+      {%- unless p.has_only_default_variant -%}<p class="hm-opt">{{ p.variants.size }} sizes</p>{%- endunless -%}
+      <p class="hm-price"><b>{% if p.price_varies %}From {% endif %}{{ p.price_min | money_without_trailing_zeros }}</b>{% if off > 0 %}<s><span class="visually-hidden">MRP </span>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</p>
+      {%- if p.has_only_default_variant -%}
+        {%- assign fid = 'hm-' | append: p.id -%}
+        {%- form 'product', p, id: fid, class: 'hm-form' -%}<input type="hidden" name="id" value="{{ v.id }}"><button type="submit" name="add" aria-label="Add {{ p.title | escape }} to cart">Add to cart</button>{%- endform -%}
+      {%- else -%}
+        <a class="hm-btn" href="{{ p.url }}">Choose size</a>
+      {%- endif -%}
+    </li>
+  {%- endcapture -%}
+  {%- case p.type -%}
+    {%- when 'Ayurvedic Care' -%}{%- assign g_ayur = g_ayur | append: card -%}
+    {%- when 'Body Care' -%}{%- assign g_body = g_body | append: card -%}
+    {%- when 'Hair Care' -%}{%- assign g_hair = g_hair | append: card -%}
+    {%- when 'Oral Care' -%}{%- assign g_oral = g_oral | append: card -%}
+    {%- when 'Baby Care' -%}{%- assign g_baby = g_baby | append: card -%}
+    {%- when 'Pet Care' -%}{%- assign g_pet = g_pet | append: card -%}
+    {%- else -%}{%- assign g_skin = g_skin | append: card -%}
+  {%- endcase -%}
+{%- endfor -%}
+{%- endpaginate -%}
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<div class="hm">
+  <div class="hm-hero">
+    <div class="hm-in">
+      <div class="hm-txt">
+        <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span>Himalaya</span></nav>
+        <p class="hm-k">Himalaya Wellness</p>
+        <h1>Himalaya</h1>
+        <div class="hm-line" aria-hidden="true"></div>
+        <p class="hm-lead">Ayurvedic wellness, skin, hair, baby and pet care. The brand's best sellers in one place.</p>
+        <div class="hm-cta"><a href="#ayurvedic-care" data-go="ayurvedic-care">Ayurvedic wellness</a><a href="#skin-care" data-go="skin-care">Skin care</a></div>
+        <p class="hm-n">{{ collection.products_count }} products</p>
+      </div>
+      {%- if hero.featured_image -%}
+      <a class="hm-art" href="{{ hero.url }}" aria-label="{{ hero.title | escape }}"><img src="{{ hero.featured_image | image_url: width: 900 }}" srcset="{{ hero.featured_image | image_url: width: 600 }} 600w, {{ hero.featured_image | image_url: width: 900 }} 900w" sizes="(min-width:900px) 440px, 80vw" alt="{{ hero.title | escape }}" width="900" height="900" fetchpriority="high"></a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="hm-chips" role="group" aria-label="Show products by type">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    {%- if g_ayur != '' %}<button type="button" data-f="ayurvedic-care" aria-pressed="false">Ayurvedic wellness</button>{% endif -%}
+    {%- if g_skin != '' %}<button type="button" data-f="skin-care" aria-pressed="false">Skin care</button>{% endif -%}
+    {%- if g_body != '' %}<button type="button" data-f="body-care" aria-pressed="false">Bath soaps</button>{% endif -%}
+    {%- if g_hair != '' %}<button type="button" data-f="hair-care" aria-pressed="false">Hair care</button>{% endif -%}
+    {%- if g_oral != '' %}<button type="button" data-f="oral-care" aria-pressed="false">Oral care</button>{% endif -%}
+    {%- if g_baby != '' %}<button type="button" data-f="baby-care" aria-pressed="false">Baby care</button>{% endif -%}
+    {%- if g_pet != '' %}<button type="button" data-f="pet-care" aria-pressed="false">Pet care</button>{% endif -%}
+  </div>
+
+  <div class="hm-in hm-list">
+    {%- if g_ayur != '' %}<section id="ayurvedic-care"><h2>Ayurvedic wellness</h2><p>Tablets, capsules, syrups and gummies. Take as directed by your doctor.</p><ul>{{ g_ayur }}</ul></section>{% endif -%}
+    {%- if g_skin != '' %}<section id="skin-care"><h2>Skin care</h2><p>Face wash, scrub, pack, sheet masks, creams and serum.</p><ul>{{ g_skin }}</ul></section>{% endif -%}
+    {%- if g_body != '' %}<section id="body-care"><h2>Bath soaps</h2><p>Everyday soaps with herbs and oils.</p><ul>{{ g_body }}</ul></section>{% endif -%}
+    {%- if g_hair != '' %}<section id="hair-care"><h2>Hair care</h2><p>Shampoo and conditioner for hair fall and dandruff.</p><ul>{{ g_hair }}</ul></section>{% endif -%}
+    {%- if g_oral != '' %}<section id="oral-care"><h2>Oral care</h2><p>Herbal toothpaste for teeth and gums.</p><ul>{{ g_oral }}</ul></section>{% endif -%}
+    {%- if g_baby != '' %}<section id="baby-care"><h2>Baby care</h2><p>Gentle shampoo, soap, rash cream, rub and roll-on.</p><ul>{{ g_baby }}</ul></section>{% endif -%}
+    {%- if g_pet != '' %}<section id="pet-care"><h2>Pet care</h2><p>For dogs and cats.</p><ul>{{ g_pet }}</ul></section>{% endif -%}
+  </div>
+  <p class="hm-foot">Read the label before use. For medicines, follow your doctor's advice.</p>
+</div>
+
+<style>
+.bkcat{display:none!important}
+.hm{--g:#1f6b3a;--gd:#173b27;--am:#e9a23b;--ink:#20302a;--mu:#56635b;--ln:#e3e6da;--bg:#f7f4ec;font-family:'Nunito Sans',var(--font-body--family),sans-serif;color:var(--ink);background:#fff;width:100vw;margin-left:calc(50% - 50vw);line-height:1.5}
+.hm *{box-sizing:border-box}.hm :is(h1,h2,h3,p,ul){margin:0;padding:0}.hm ul{list-style:none}
+.hm :is(h1,h2,h3){font-family:inherit;color:var(--gd);letter-spacing:0}
+.hm :is(a,button):focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.hm .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hm-in{width:min(1300px,calc(100% - 60px));margin:0 auto}
+.hm-hero{background:var(--bg);overflow:hidden;position:relative}
+.hm-hero::before{content:"";position:absolute;left:-140px;top:-180px;width:520px;height:520px;border-radius:0 100% 0 100%;background:#e6eedd;transform:rotate(12deg)}
+.hm-hero .hm-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.hm-txt{padding:34px 0 52px}
+.hm nav{font-size:14px;color:var(--mu)}.hm nav a{color:inherit;text-decoration:none}.hm nav a:hover{text-decoration:underline}
+.hm .hm-k{display:inline-block;margin-top:30px;padding:7px 16px;border-radius:99px;background:var(--g);color:#fff;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hm h1{font-size:clamp(50px,7.5vw,96px);font-weight:800;line-height:1;margin-top:16px}
+.hm-line{width:110px;height:8px;border-radius:9px;background:var(--am);margin:22px 0}
+.hm .hm-lead{font-size:20px;max-width:36ch}
+.hm-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.hm-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.hm-cta a+a{background:#fff;color:var(--gd)}.hm-cta a:hover{background:var(--gd);border-color:var(--gd);color:#fff}
+.hm .hm-n{font-size:15px;color:var(--mu)}
+.hm-art{display:block;justify-self:center;width:min(440px,100%);aspect-ratio:1;margin:30px 0;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 20px 50px rgba(31,90,52,.12)}
+.hm-art img{display:block;width:100%;height:100%;object-fit:contain;padding:6%}
+.hm-chips{scroll-margin-top:172px;display:flex;gap:10px;justify-content:center;padding:16px 30px;background:#fff;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}.hm-chips::-webkit-scrollbar{display:none}
+.hm-chips button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:12px;background:#fff;color:var(--ink);font:700 15px/1 'Nunito Sans',sans-serif;cursor:pointer}
+.hm-chips button:hover{border-color:var(--g)}.hm-chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.hm-list{padding:14px 0 30px}
+.hm section{padding-top:36px;scroll-margin-top:70px}.hm section[hidden]{display:none}
+.hm h2{font-size:30px;font-weight:800;line-height:1.2}.hm h2+p{color:var(--mu);font-size:16.5px;margin:4px 0 20px}
+.hm section ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.hm-card{display:flex;flex-direction:column;min-width:0}
+.hm-pic{position:relative;display:block;aspect-ratio:1;border-radius:22px;background:var(--bg);overflow:hidden}
+.hm-pic img{width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:multiply;transition:transform .35s}
+.hm-card:hover .hm-pic img{transform:scale(1.04)}
+.hm-off{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:8px;background:var(--am);color:#2a1d05;font-size:13px;font-weight:800}
+.hm h3{font-size:16.5px;font-weight:700;line-height:1.3;margin:14px 0 2px;overflow-wrap:anywhere;color:var(--ink)}.hm h3 a{color:inherit;text-decoration:none}.hm h3 a:hover{color:var(--g)}
+.hm .hm-opt{font-size:14px;color:var(--mu)}
+.hm-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:auto 0 12px!important;padding-top:6px}.hm-price b{font-size:19px;font-weight:800;color:var(--g)}.hm-price s{color:var(--mu);font-size:15px}
+.hm :is(.hm-form button,.hm-btn){display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:1.5px solid var(--g);border-radius:12px;background:#fff;color:var(--gd);font:700 15.5px/1 'Nunito Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.hm :is(.hm-form button,.hm-btn):hover{background:var(--g);color:#fff}
+.hm .hm-foot{text-align:center;color:var(--mu);font-size:16px;padding:18px 24px 46px}
+@media(max-width:1000px){.hm section ul{grid-template-columns:repeat(3,minmax(0,1fr))}.hm-chips{justify-content:flex-start}}
+@media(max-width:749px){
+.hm-in{width:calc(100% - 32px)}.hm-hero .hm-in{grid-template-columns:minmax(0,1fr);gap:0}.hm-txt{padding:18px 0 4px}.hm .hm-lead{font-size:18px}.hm-art{width:260px;margin:10px auto 26px}
+.hm-chips{padding:12px 16px}.hm h2{font-size:25px}.hm section ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.hm h3{font-size:15px}.hm-price b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.hm *{transition:none!important}}
+</style>
+<script>
+(() => {
+  const root = document.querySelector('.hm'); if (!root || root.dataset.on) return; root.dataset.on = '1';
+  const chips = [...root.querySelectorAll('[data-f]')], secs = [...root.querySelectorAll('.hm-list section')];
+  const show = (f) => {
+    if (f !== 'all' && !secs.some((s) => s.id === f)) f = 'all';
+    secs.forEach((s) => { s.hidden = f !== 'all' && s.id !== f; });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+  };
+  const top = () => root.querySelector('.hm-chips').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  chips.forEach((c) => c.addEventListener('click', () => { show(c.dataset.f); history.replaceState(history.state, '', c.dataset.f === 'all' ? location.pathname + location.search : '#' + c.dataset.f); top(); }));
+  root.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.go); top(); }));
+  if (location.hash.length > 1) { show(location.hash.slice(1)); setTimeout(top, 300); }
+})();
+</script>
+{% schema %}
+{ "name": "Himalaya brand page", "settings": [] }
+{% endschema %}

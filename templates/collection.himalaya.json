@@ -1,0 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ai_smart_ri8brC": { "type": "ai_smart", "name": "Search bar", "settings": { "placeholder": "Search for hand rubs, gloves, healthcare products…", "button_label": "Search", "product_limit": 6, "show_categories": true, "categories": [], "full_width": true, "sticky": true, "content_width": 0, "padding": 14, "bg_start": "#5e0f12", "bg_end": "#800000", "accent": "#d4ab55", "button_text_color": "#5e0f12", "brand_color": "#800000" } },
+    "himalaya": { "type": "bk-himalaya", "settings": {} }
+  },
+  "order": ["ai_smart_ri8brC", "himalaya"]
+}

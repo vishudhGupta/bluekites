@@ -673,16 +673,28 @@
                   aria-label="{{ product.title | escape }}"
                 >
                   <div class="ai-category-products-{{ ai_gen_id }}__image-wrap">
-                    {% if product.featured_image %}
+                    {%- liquid
+                      comment
+                        Home page card: use the product-only photo for these products (product page keeps its own main image)
+                      endcomment
+                      assign card_img = product.featured_image
+                      for im in product.images
+                        if im.src contains '51C0vx4UXrL' or im.src contains '61cx3nePHCL'
+                          assign card_img = im
+                          break
+                        endif
+                      endfor
+                    -%}
+                    {% if card_img %}
                       <img
-                        src="{{ product.featured_image | image_url: width: 500 }}"
-                        srcset="{{ product.featured_image | image_url: width: 200 }} 200w, {{ product.featured_image | image_url: width: 300 }} 300w, {{ product.featured_image | image_url: width: 400 }} 400w, {{ product.featured_image | image_url: width: 500 }} 500w, {{ product.featured_image | image_url: width: 700 }} 700w"
+                        src="{{ card_img | image_url: width: 500 }}"
+                        srcset="{{ card_img | image_url: width: 200 }} 200w, {{ card_img | image_url: width: 300 }} 300w, {{ card_img | image_url: width: 400 }} 400w, {{ card_img | image_url: width: 500 }} 500w, {{ card_img | image_url: width: 700 }} 700w"
                         sizes="(max-width: 749px) 44vw, 280px"
-                        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                        alt="{{ card_img.alt | default: product.title | escape }}"
                         loading="lazy"
                         draggable="false"
-                        width="{{ product.featured_image.width }}"
-                        height="{{ product.featured_image.height }}"
+                        width="{{ card_img.width }}"
+                        height="{{ card_img.height }}"
                       >
                     {% else %}
                       <div class="ai-category-products-{{ ai_gen_id }}__placeholder">

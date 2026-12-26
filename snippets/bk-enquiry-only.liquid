@@ -1,0 +1,25 @@
+{%- comment -%} Bluekites: enquiry-only products (tag enquiry-only). No price, no Sold out, Enquire Now only. Rendered by sections/bk-product-classic.liquid {%- endcomment -%}
+<style>
+{%- if product.price_max == 0 -%}.bkp .bkp-price,.bkp-bar [data-price]{display:none!important}{%- endif -%}
+{%- unless product.available -%}
+.bkp .bkp-buy,.bkp-bar [data-add]{display:none!important}
+.bkp .bkp-pill small{display:none!important}
+.bkp .bkp-pill.is-out span{color:inherit;border-style:solid;opacity:1}
+.bkp .bkp-enq-b{background:#1d3b53;border-color:#1d3b53;color:#fff}.bkp .bkp-enq-b :is(b,small,svg){color:#fff;stroke:currentColor}.bkp .bkp-enq-b:hover{background:#132a3c}
+.bkp-bar .bk-enq{flex:0 0 auto}
+{%- endunless -%}
+</style>
+{%- unless product.available -%}
+<script>
+(function(){
+  function go(){
+    var e = document.querySelector('.bkp-enq-b');if(!e)return;
+    var s = e.querySelector('small');if(s)s.textContent = 'Ask for price and availability';
+    var bar = document.querySelector('.bkp-bar');
+    if(bar && !bar.querySelector('.bk-enq')){var b = document.createElement('button');b.type = 'button';b.className = 'bkp-btn bk-enq';b.textContent = 'Enquire Now';b.addEventListener('click',function(){e.click()});bar.appendChild(b)}
+    if(location.hash === '#enquiry'){setTimeout(function(){e.scrollIntoView({block:'center'});e.click()},500)}
+  }
+  if(document.readyState === 'loading'){document.addEventListener('DOMContentLoaded',go)}else{go()}
+})();
+</script>
+{%- endunless -%}

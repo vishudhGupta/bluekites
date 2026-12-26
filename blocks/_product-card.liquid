@@ -19,6 +19,10 @@
 
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value
+  assign bk_enq = false
+  if product.vendor == '3M Littmann' or product.tags contains 'enquiry-only'
+    assign bk_enq = true
+  endif
 -%}
 
 <article
@@ -29,7 +33,7 @@
   <div class="bkc__media" data-bkc-zoom>
     {%- if on_sale -%}
       <span class="bkc__badge">-{{ discount }}%</span>
-    {%- elsif product.available == false and product.vendor != '3M Littmann' -%}
+    {%- elsif product.available == false and bk_enq == false -%}
       <span class="bkc__badge bkc__badge--muted">Sold out</span>
     {%- elsif s.badge_text != blank -%}
       <span class="bkc__badge">{{ s.badge_text | escape }}</span>
@@ -103,7 +107,7 @@
         <a href="{{ product.url }}" class="bkc__btn">Choose options</a>
       {%- endif -%}
     {%- else -%}
-      {%- if product.vendor == '3M Littmann' -%}<a href="{{ product.url }}#enquiry" class="bkc__btn">Enquire now</a>{%- else -%}<button type="button" class="bkc__btn" disabled>Sold out</button>{%- endif -%}
+      {%- if bk_enq -%}<a href="{{ product.url }}#enquiry" class="bkc__btn">Enquire now</a>{%- else -%}<button type="button" class="bkc__btn" disabled>Sold out</button>{%- endif -%}
     {%- endif -%}
   </div>
 </article>

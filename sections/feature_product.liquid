@@ -106,13 +106,25 @@
                     {%- assign discount_amount = variant.compare_at_price | minus: variant.price -%}
                     {%- assign discount_percent = discount_amount | times: 100.0 | divided_by: variant.compare_at_price | round -%}
                   {%- endif -%}
-                  {%- assign img_alt = product.featured_media.alt | default: product.title -%}
+                  {%- liquid
+  comment
+    Home cards: use the clean studio photo (image alt contains "studio photo") when the product has one
+  endcomment
+  assign fp_img = product.featured_media
+  for im in product.images
+    if im.alt contains 'studio photo'
+      assign fp_img = im
+      break
+    endif
+  endfor
+-%}
+{%- assign img_alt = fp_img.alt | default: product.title -%}
 
                   <article class="fp-card" {{ block.shopify_attributes }}>
                     <a class="fp-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-                      {%- if product.featured_media != blank -%}
+                      {%- if fp_img != blank -%}
                         {{
-                          product.featured_media
+                          fp_img
                           | image_url: width: 600
                           | image_tag:
                             widths: '200, 300, 400, 600',

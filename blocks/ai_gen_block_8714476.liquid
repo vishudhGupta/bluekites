@@ -674,17 +674,17 @@
                 >
                   <div class="ai-category-products-{{ ai_gen_id }}__image-wrap">
                     {%- liquid
-                      comment
-                        Home page card: use the product-only photo for these products (product page keeps its own main image)
-                      endcomment
-                      assign card_img = product.featured_image
-                      for im in product.images
-                        if im.src contains '51C0vx4UXrL' or im.src contains '61cx3nePHCL'
-                          assign card_img = im
-                          break
-                        endif
-                      endfor
-                    -%}
+  comment
+    Home cards: use the clean studio photo (image alt contains "studio photo") when the product has one
+  endcomment
+  assign card_img = product.featured_image
+  for im in product.images
+    if im.alt contains 'studio photo'
+      assign card_img = im
+      break
+    endif
+  endfor
+-%}
                     {% if card_img %}
                       <img
                         src="{{ card_img | image_url: width: 500 }}"

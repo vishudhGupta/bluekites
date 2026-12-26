@@ -358,8 +358,20 @@
           {% endif %}
           <article class="ai-deals__card">
             <a class="ai-deals__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
-              {% if product.featured_image %}
-                {{ product.featured_image | image_url: width: 420 | image_tag: loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+              {%- liquid
+  comment
+    Home cards: use the clean studio photo (image alt contains "studio photo") when the product has one
+  endcomment
+  assign deal_img = product.featured_image
+  for im in product.images
+    if im.alt contains 'studio photo'
+      assign deal_img = im
+      break
+    endif
+  endfor
+-%}
+{% if deal_img %}
+                {{ deal_img | image_url: width: 420 | image_tag: loading: 'lazy', alt: deal_img.alt | default: product.title }}
               {% else %}
                 <div class="ai-deals__placeholder">{{ 'product-apparel-1' | placeholder_svg_tag }}</div>
               {% endif %}
